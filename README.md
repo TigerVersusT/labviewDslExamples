@@ -1,29 +1,48 @@
-# LabX Examples · 从文本源码到 LabVIEW VI
+# LabX Examples | Generate LabVIEW VIs from text
 
-**在 Git 里审查一次改动，在 LabVIEW 里验证它。** 这里把 LVQML 前面板、CDSL 事件代码、生成的 VI 和可复现实验放在一起。从一个电压换算函数开始，也可以直接拆解双工位测试系统。
+**English** · [简体中文](README.zh-CN.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
 
-[下载全部示例](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)　·　[双工位 EOL](dual-eol/README.md)　·　[VISA 虚拟台架](visa/README.md)　·　[LTC2500](ltc-pure/README.md)　·　[多通道 XY](xy/README.md)
+LabX generates LabVIEW virtual instruments (VIs) from text projects. **LVQML** describes the front panel. **CDSL** defines event handlers and application logic. The **Pure G** backend generates editable LabVIEW block diagrams. The **Native DLL** backend pairs a LabVIEW host VI with compiled application code.
 
-[![LabVIEW 实拍：左侧看 XY 轨迹，右侧对照三路时域信号](xy/live.gif)](xy/README.md)
+This repository puts the source files beside the generated VIs. You can review a change in Git, ask an AI coding assistant to edit a specific handler, then open the result in LabVIEW and test the behavior.
 
-**同一帧数据，四张图。** [Python 模拟器](xy/source/simulator.py) 在本机发送信号，[LVQML](xy/source/xy.lvqml) 声明图表和配色，[CDSL](xy/source/application.cdsl.c) 负责通道切换和显示。上图取自八帧实际前面板截图。[打开 XY 实验 →](xy/README.md)
+[![LabVIEW XY viewer showing a simulated TCP stream as one XY graph and three synchronized time traces](xy/live.gif)](xy/README.md)
 
-## 选一个问题开始
+The [XY viewer](xy/source/xy.lvqml) shows the same scan in four graphs. Follow one frame from the [Python TCP simulator](xy/source/simulator.py) through the [C receiver](xy/source/receiver.c) to the [CDSL display code](xy/source/application.cdsl.c). The animation uses eight captured front-panel frames.
 
-| 你想验证什么？ | 示例与操作指南 | 随附 VI 的 Windows 开发环境 |
-|---|---|---|
-| 两个工位并发执行，条码会不会串到另一边？ | [五菱 EOL · 双工位迁移教学版](dual-eol/README.md) | 2021 SP1 · 32 位 |
-| 串口第 11 次不回包，如何停止并重连？ | [VISA · 组帧、单次收发、轮询、资源与四通道控制](visa/README.md) | 2025 · 64 位，另附 DLL 控制器源码 |
-| 100 万点中丢了 366 点，波形该如何显示？ | [LTC2500 · Pure G UDP 接收与解码](ltc-pure/README.md) | 2026 Q3 · 64 位 |
-| 改变时间窗，原始数据还在吗？ | [LTC2500 · DLL 采集与游标导出](ltc2500/README.md) | 2026 Q1 · 32 位 |
-| 在任意图上缩放，另外两路能否对齐？ | [SQDWave · ADC、解调、积分与 NPZ](sqdwave/README.md) | 2026 Q1 · 32 位 |
-| 八个通道怎么放进一个前面板？ | [XY 查看器 · TCP 数据流与分页](xy/README.md) | 2026 · 64 位 |
+## LabVIEW example index
 
-**还没安装 LabVIEW？** 用 Python 3.10+ 在仓库根目录运行 `python -B ltc-pure/source/check_loopback.py`，几秒内对比正常传输和故意丢一包的结果。再试 [VISA 离线实验](visa/README.md)，两项都不需要外接设备。
+Each row links to readable source and the generated entry VI. Download the full project before opening a VI so that its dependencies stay together.
 
-## 第一次看 LabX，先打开一个小 VI
+| Example | Source and walkthrough | Entry VI | Windows LabVIEW |
+|---|---|---|---|
+| Dual-station end-of-line (EOL) testing | [Parallel dispatch](dual-eol/PairC/main.cdsl.c), [MSEQ parser](dual-eol/RunnerC/main.cdsl.c), [station guide](dual-eol/README.md) | [StationPairC.vi](dual-eol/vi/PairC/StationPairC.vi) | 2021 SP1 32-bit |
+| NI-VISA serial communication | [Polling and reconnect](visa/poll/main.cdsl.c), [virtual bench guide](visa/GUIDE.en.md) | [BenchPoll.vi](visa/poll/vi/BenchPoll.vi) | 2025 64-bit |
+| LTC2500 single-channel UDP acquisition in Pure G | [Packet decoder](ltc-pure/source/application.native.cdsl.c), [loopback guide](ltc-pure/GUIDE.en.md) | [Ltc2500NativeCapture.vi](ltc-pure/vi/Ltc2500NativeCapture.vi) | 2026 Q3 64-bit |
+| LTC2500 waveform capture with a native DLL | [Acquisition buffer](ltc2500/source/adc_core.c), [cursor and export guide](ltc2500/README.md) | [Main VI](ltc2500/labview/output/ltc2500-nov29-final/Main_52844437196e5786_038e9c0ab721.vi) | 2026 Q1 32-bit |
+| SQDWave synchronized three-channel plots | [Axis synchronization](sqdwave/source/application.cdsl.c), [CSV and NPZ guide](sqdwave/README.md) | [Main VI](sqdwave/labview/output/sqdwave-nov29-final/Main_686b6c760621d473_f1f026784600.vi) | 2026 Q1 32-bit |
+| Multichannel XY graph over TCP | [Channel paging](xy/source/application.cdsl.c), [viewer guide](xy/README.md) | [Main VI](xy/labview/output/labx-xy-promo-r5/vi/Main_2094b3e40c35bb35.vi) | 2026 64-bit |
 
-在 [采集源码](ltc-pure/source/application.native.cdsl.c) 中找到这个函数。用 LabVIEW 打开 [volts.vi](ltc-pure/vi/volts.vi)，按 **Ctrl+E**，看看条件、减法和比例换算在框图上如何连接。
+## Start with Python, without LabVIEW or hardware
+
+Run these commands from the repository root with Python 3.10 or later. The UDP test uses localhost. The VISA test uses synthetic timestamps and opens no serial port. Choose a fresh log filename each time.
+
+```powershell
+python -B verify.py
+python -B ltc-pure/source/check_loopback.py
+python -B visa/vectors.py
+python -B visa/peer.py --log dry.jsonl
+python -B visa/check_poll.py dry.jsonl
+```
+
+- **UDP packet loss.** The complete run receives 2,733 packets and 1,000,000 samples. Skipping sequence 2731 removes 366 samples. The receiver counts 999,634 samples.
+- **VISA timeout recovery.** The trace contains ten successful replies, a dropped response, a quiet interval, a reconnect and three more replies.
+
+These checks exercise the simulators and reference code. They do not execute the VIs.
+
+## Compare a CDSL function with its LabVIEW block diagram
+
+Open [volts.vi](ltc-pure/vi/volts.vi) and press **Ctrl+E**. Find the comparison, subtraction and scaling operations from [application.native.cdsl.c](ltc-pure/source/application.native.cdsl.c).
 
 ```c
 static double volts(uint32_t word) {
@@ -33,22 +52,42 @@ static double volts(uint32_t word) {
 }
 ```
 
-输入 `0x80000000`，预期是 −4.096 V。再往前走一步，把本地模拟器换成[丢包版本](ltc-pure/source/drop_one.py)。缺失数据在图上留下空白，在 CSV 里留下索引跳变。
+The unsigned input `2147483648` represents the most negative signed 32-bit code. Expect **−4.096 V**. Next, follow the [UDP walkthrough](ltc-pure/GUIDE.en.md) to see how the main VI handles missing samples.
 
-[![正常采集首段与丢包采集末段交替显示](ltc-pure/windows.gif)](ltc-pure/README.md)
+[![Two exported LTC2500 waveform windows alternating between a complete capture and a gap caused by a missing UDP packet](ltc-pure/windows.gif)](ltc-pure/GUIDE.en.md)
 
-## 给 AI 一个能验收的改动
+The first image shows the beginning of a complete capture. The second shows the end of a capture with one missing packet. The gap preserves the time occupied by the missing samples.
 
-> 给三路波形增加“导出选区”。保留原来的整段导出。放大 ADC 图后，三个通道必须使用同一段采样索引。
+## Find a VISA example by task
 
-先看 [界面布局](sqdwave/source/sqdwave.lvqml)，再审查 [事件处理](sqdwave/source/application.cdsl.c) 和 [文件写入](sqdwave/source/npz_write.c) 的差异。用[两次导出的数组对比](sqdwave/README.md)检查原功能。需求、文本改动和运行结果都能放进同一次评审。
+| Task | Project |
+|---|---|
+| Encode a 95-byte frame offline | [st-frame](visa/st-frame/main.cdsl.c) |
+| Open, configure, write, read and close once | [single-frame](visa/single-frame/main.cdsl.c) |
+| Poll every 500 ms and recover after a timeout | [poll](visa/poll/main.cdsl.c) and [poll-compat](visa/poll-compat/main.cdsl.c) |
+| Compare text inputs with a fixed VISA resource name | [resource-loop](visa/resource-loop/main.cdsl.c) and [resource-literal](visa/resource-literal/main.cdsl.c) |
+| Query four channels and reject an invalid channel | [Pure G source](visa/controller-g/main.cdsl.c), [BenchControllerG.vi](visa/controller-g/vi/BenchControllerG.vi), [Windows DLL source](visa/controller/main.cdsl.c) |
 
-[![三路信号在同一时间区间内显示](sqdwave/panel.jpg)](sqdwave/README.md)
+The seven Pure G projects include generated VIs. The separate DLL controller is source-only. Use the [isolated virtual serial pair procedure](visa/GUIDE.en.md) for I/O. Keep `VIRTUAL_ONLY` unassigned.
 
-## 使用边界
+## Test parallel stations with synthetic data
 
-- 下载后完整解压到短路径，按分册打开入口 VI。请保留相对目录，一次只打开一个工程。新版保存的 VI 可能无法在旧版打开。
-- Pure G 示例可以在 LabVIEW 里检查生成的框图。Native DLL 示例还依赖相应位数的 DLL 和辅助 VI。开发环境、NI 驱动和 LabX 编译工具需另备。旧版工程定义记录的是原构建配置，重建需兼容的工具链。
-- 直接阅读源码和已有 VI 不需要 LabX 账号。修改文本后需要重新生成，手工编辑 VI 不会反写文本。使用云编译前请核对账号和额度。
-- 仅用合成序列、本机模拟器或隔离虚拟串口。请勿接入产线或实际仪器。先把导出路径改到自己的空目录。
-- [文件校验清单](SHA256SUMS.txt) 覆盖仓库示例与文档。查看 [验证记录](CHECKS.md) 了解哪些结果来自本次测试，哪些是复现实验的预期值。
+Open the EOL entry VI and set `folder` to the absolute path of the local `dual-eol` directory. Keep `src` set to `normal.mseq` and `dst` set to `0`. Run the VI and click **Run** on the panel. Swap the two 20-byte serial numbers and repeat. The left and right results should swap too. A success status alone cannot detect crossed station identities.
+
+The [sequence generator](dual-eol/stage.py) creates synthetic inputs. The [Echo mock](dual-eol/Mocks/echo.lvasm) lets you inspect dynamic VI calls and reentrant execution without production equipment.
+
+## Try an AI-assisted LabVIEW change
+
+> Add an “Export selection” button to SQDWave. Keep full-capture export unchanged. Use the same sample indices for ADC, demodulated and integrated signals.
+
+Review the [LVQML layout](sqdwave/source/sqdwave.lvqml), [event handlers](sqdwave/source/application.cdsl.c) and [NPZ writer](sqdwave/source/npz_write.c) together. Export the full recording before and after zooming. The [NumPy comparison](sqdwave/README.md) should still pass. For the new button, check that all three arrays cover the selected interval.
+
+[![LabVIEW front panel with ADC, demodulated and integrated waveforms sharing a time window](sqdwave/panel.jpg)](sqdwave/README.md)
+
+## Opening and rebuilding projects
+
+- Keep the relative directory structure and open one project at a time. Some examples share subVI names. Older LabVIEW versions may be unable to open newer VIs.
+- Reading source and inspecting existing VIs requires no LabX account. Rebuilding requires a compatible LabX toolchain. Check account and usage requirements before cloud compilation.
+- Edit the text project and regenerate the VI. Manual diagram edits do not propagate back to the source. Native DLL projects require matching DLL bitness and helper VIs.
+- Use synthetic sequences, local simulators and isolated virtual ports only. Use fresh output paths because some exports overwrite existing files.
+- [Verification notes in Chinese](CHECKS.md) distinguish local checks from historical acceptance results. [SHA-256 manifest](SHA256SUMS.txt) covers the distributed files.
