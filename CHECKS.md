@@ -6,7 +6,7 @@
 
 | 范围 | 已核对 | 仍需在目标环境验证 |
 |---|---|---|
-| [双工位](dual-eol/README.md) | 核对公开版四个项目源码与原构建副本，随附 52 个 VI。用 stage.py 重建的合成序列与样本逐字节一致 | 迁移目录后的动态调用、两工位并发和结果 |
+| [双工位](dual-eol/README.md) | 核对公开版四个项目源码与原构建副本，随附 52 个 VI。合成序列重建一致。在 LabVIEW 2025 x64 预加载 Echo、DispatchDeviceC 和 RunnerRunnerC 后，已[实测五轮](dual-eol/recording.json) | 异机冷启动和并发时序 |
 | [VISA](visa/README.md) | 7 个 Pure G 工程在 LabVIEW 2025 x64 生成，逐个核对入口路径和 ExecState=1。向量及合成轮询日志通过。用 Clang 编译 mock.py 中的测试，6 组 C 事件逻辑通过 | 未运行真实或虚拟串口 VI。DLL 控制器的业务代码编译通过，宿主 VI 因本机 COM 注册与活动实例不一致未生成 |
 | [LTC Pure G](ltc-pure/README.md) | Python 回环实测正常组 2,733 包、1,000,000 点，缺包组 2,732 包、999,634 点 | 本次未运行 VI 端接收与绘图 |
 | [单通道](ltc2500/README.md) 和 [三通道](sqdwave/README.md) | 主 VI 的 SHA-256 与各自通过的历史验收记录一致，按 VI 引用补入共享辅助 VI | 本次未在新机器复测 DLL 加载和完整依赖解析 |

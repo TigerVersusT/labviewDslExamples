@@ -1,14 +1,18 @@
 # LabX Examples | Generate LabVIEW VIs from text
 
-**English** · [简体中文](CHINESE.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
+**[LabX website](https://122.51.97.68/)** · English · [简体中文](CHINESE.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
+
+**Can two LabVIEW test stations run in parallel without mixing up serial numbers?** Watch the IDs swap sides, then see what happens when one input is too short.
+
+[![LabX dual-station EOL replay in LabVIEW. Two independent serial numbers swap, a short input is rejected, and both stations pass the retest.](dual-eol/replay.gif)](dual-eol/README.md)
+
+**Code 0, status 3.** The short serial stops both calls before dispatch. The cards illustrate the sequence. The gray field is captured from the running [StationPairC.vi](dual-eol/vi/PairC/StationPairC.vi) with synthetic inputs. Compare the [recorded values](dual-eol/recording.json) with the [CDSL input check](dual-eol/PairC/main.cdsl.c).
+
+## How LabX generates LabVIEW VIs
 
 LabX generates LabVIEW virtual instruments (VIs) from text projects. **LVQML** describes the front panel. **CDSL** defines event handlers and application logic. The **Pure G** backend generates editable LabVIEW block diagrams. The **Native DLL** backend pairs a LabVIEW host VI with compiled application code.
 
 This repository puts the source files beside the generated VIs. You can review a change in Git, ask an AI coding assistant to edit a specific handler, then open the result in LabVIEW and test the behavior.
-
-[![LabVIEW XY viewer showing a simulated TCP stream as one XY graph and three synchronized time traces](xy/live.gif)](xy/README.md)
-
-The [XY viewer](xy/source/xy.lvqml) shows the same scan in four graphs. Follow one frame from the [Python TCP simulator](xy/source/simulator.py) through the [C receiver](xy/source/receiver.c) to the [CDSL display code](xy/source/application.cdsl.c). The animation uses eight captured front-panel frames.
 
 ## LabVIEW example index
 
@@ -75,6 +79,12 @@ The seven Pure G projects include generated VIs. The separate DLL controller is 
 Open the EOL entry VI and set `folder` to the absolute path of the local `dual-eol` directory. Keep `src` set to `normal.mseq` and `dst` set to `0`. Run the VI and click **Run** on the panel. Swap the two 20-byte serial numbers and repeat. The left and right results should swap too. A success status alone cannot detect crossed station identities.
 
 The [sequence generator](dual-eol/stage.py) creates synthetic inputs. The [Echo mock](dual-eol/Mocks/echo.lvasm) lets you inspect dynamic VI calls and reentrant execution without production equipment.
+
+## Multichannel XY viewer over TCP
+
+[![LabVIEW XY viewer showing a simulated TCP stream as one XY graph and three synchronized time traces](xy/live.gif)](xy/README.md)
+
+The [XY viewer](xy/source/xy.lvqml) shows the same scan in four graphs. Follow one frame from the [Python TCP simulator](xy/source/simulator.py) through the [C receiver](xy/source/receiver.c) to the [CDSL display code](xy/source/application.cdsl.c). The animation uses eight captured front-panel frames.
 
 ## Try an AI-assisted LabVIEW change
 

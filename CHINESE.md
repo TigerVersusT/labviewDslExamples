@@ -1,14 +1,16 @@
-[English](README.md) · **简体中文** · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples)
+**[LabX 官网](https://122.51.97.68/)** · [English](README.md) · **简体中文** · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples)
 
 # LabX Examples · 从文本源码到 LabVIEW VI
+
+**两个工位同时跑，条码会串到另一边吗？** 先交换左右条码，再把左边改成短码，最后恢复正常输入。
+
+[![双工位 EOL 运行回放：正常、交换条码、拦截短码、重新通过](dual-eol/replay.gif)](dual-eol/README.md)
+
+**调用码是 0，业务状态却是 3。** 短码在输入检查时就被拦截，两个工位都没有启动。上方是流程动画，灰色区域截自 [StationPairC.vi](dual-eol/vi/PairC/StationPairC.vi) 的实际运行面板。可对照[实测记录](dual-eol/recording.json)和[判断逻辑](dual-eol/PairC/main.cdsl.c)。
 
 **在 Git 里审查一次改动，在 LabVIEW 里验证它。** 这里把 LVQML 前面板、CDSL 事件代码、生成的 VI 和可复现实验放在一起。从一个电压换算函数开始，也可以直接拆解双工位测试系统。
 
 [下载全部示例](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)　·　[双工位 EOL](dual-eol/README.md)　·　[VISA 虚拟台架](visa/README.md)　·　[LTC2500](ltc-pure/README.md)　·　[多通道 XY](xy/README.md)
-
-[![LabVIEW 实拍：左侧看 XY 轨迹，右侧对照三路时域信号](xy/live.gif)](xy/README.md)
-
-**同一帧数据，四张图。** [Python 模拟器](xy/source/simulator.py) 在本机发送信号，[LVQML](xy/source/xy.lvqml) 声明图表和配色，[CDSL](xy/source/application.cdsl.c) 负责通道切换和显示。上图取自八帧实际前面板截图。[打开 XY 实验 →](xy/README.md)
 
 ## 选一个问题开始
 
@@ -38,6 +40,12 @@ static double volts(uint32_t word) {
 输入 `0x80000000`，预期是 −4.096 V。再往前走一步，把本地模拟器换成[丢包版本](ltc-pure/source/drop_one.py)。缺失数据在图上留下空白，在 CSV 里留下索引跳变。
 
 [![正常采集首段与丢包采集末段交替显示](ltc-pure/windows.gif)](ltc-pure/README.md)
+
+## 多通道 XY 查看器
+
+[![LabVIEW 实拍：左侧看 XY 轨迹，右侧对照三路时域信号](xy/live.gif)](xy/README.md)
+
+**同一帧数据，四张图。** [Python 模拟器](xy/source/simulator.py) 在本机发送信号，[LVQML](xy/source/xy.lvqml) 声明图表和配色，[CDSL](xy/source/application.cdsl.c) 负责通道切换和显示。上图取自八帧实际前面板截图。[打开 XY 实验 →](xy/README.md)
 
 ## 给 AI 一个能验收的改动
 
