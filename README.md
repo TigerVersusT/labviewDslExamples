@@ -1,6 +1,6 @@
 # LabX Examples | Generate LabVIEW VIs from text
 
-**English** · [简体中文](README.zh-CN.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
+**English** · [简体中文](CHINESE.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
 
 LabX generates LabVIEW virtual instruments (VIs) from text projects. **LVQML** describes the front panel. **CDSL** defines event handlers and application logic. The **Pure G** backend generates editable LabVIEW block diagrams. The **Native DLL** backend pairs a LabVIEW host VI with compiled application code.
 
