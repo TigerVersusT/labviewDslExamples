@@ -2,11 +2,13 @@
 
 # LabX Examples · 从文本源码到 LabVIEW VI
 
-**两个工位同时跑，条码会串到另一边吗？** 先交换左右条码，再把左边改成短码，最后恢复正常输入。
+**左侧 34 步，右侧 27 步。一个工位失败，另一个还能继续吗？** 下面是 LabX 生成的 Pure G 双工位程序在 LabVIEW 2021 SP1 中的运行实录。
 
-[![双工位 EOL 运行回放：正常、交换条码、拦截短码、重新通过](dual-eol/replay.gif)](dual-eol/README.md)
+[![双工位 EOL 原生前面板实录，左右两张测试表独立刷新，一侧失败清理，另一侧继续，复测双侧通过](dual-eol/labview-eol.gif)](dual-eol/labview-eol.gif)
 
-**调用码是 0，业务状态却是 3。** 短码在输入检查时就被拦截，两个工位都没有启动。上方是流程动画，灰色区域截自 [StationPairC.vi](dual-eol/vi/PairC/StationPairC.vi) 的实际运行面板。可对照[实测记录](dual-eol/recording.json)和[判断逻辑](dual-eol/PairC/main.cdsl.c)。
+左侧在第 20 步测得 **−66 dBm**，低于 **−65 dBm** 的下限，随即执行 4 步清理。右侧继续跑完 27 步。将左侧模拟输入调到 **−43 dBm** 后，两侧复测通过。
+
+录屏来自完整离线模拟工站，已脱敏。[可下载的教学版](dual-eol/README.md)使用精简面板和合成 Echo 调用，便于跟踪并发调度与结果判定。
 
 **在 Git 里审查一次改动，在 LabVIEW 里验证它。** 这里把 LVQML 前面板、CDSL 事件代码、生成的 VI 和可复现实验放在一起。从一个电压换算函数开始，也可以直接拆解双工位测试系统。
 

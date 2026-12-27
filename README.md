@@ -2,11 +2,13 @@
 
 **[LabX website](https://122.51.97.68/)** · English · [简体中文](CHINESE.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
 
-**Can two LabVIEW test stations run in parallel without mixing up serial numbers?** Watch the IDs swap sides, then see what happens when one input is too short.
+**Two stations, 34 and 27 steps. What happens when one fails?** Watch a LabX-generated Pure G application running in LabVIEW 2021 SP1.
 
-[![LabX dual-station EOL replay in LabVIEW. Two independent serial numbers swap, a short input is rejected, and both stations pass the retest.](dual-eol/replay.gif)](dual-eol/README.md)
+[![LabVIEW front panel recording of a dual-station end-of-line test with two live measurement tables, independent timers, failure cleanup and a successful retest](dual-eol/labview-eol.gif)](dual-eol/labview-eol.gif)
 
-**Code 0, status 3.** The short serial stops both calls before dispatch. The cards illustrate the sequence. The gray field is captured from the running [StationPairC.vi](dual-eol/vi/PairC/StationPairC.vi) with synthetic inputs. Compare the [recorded values](dual-eol/recording.json) with the [CDSL input check](dual-eol/PairC/main.cdsl.c).
+At step 20, the left station reads **−66 dBm** against a **−65 dBm** limit. It runs four cleanup steps while the right station finishes all 27 steps. With the left input changed to **−43 dBm**, both pass.
+
+This is a screen recording of the full offline simulator with anonymized inputs. The [downloadable teaching example](dual-eol/README.md) uses a smaller panel and synthetic Echo calls to demonstrate parallel dispatch and result checking.
 
 ## How LabX generates LabVIEW VIs
 
