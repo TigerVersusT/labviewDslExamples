@@ -1,0 +1,12 @@
+RootPanel {
+ id: bench
+ title: "Virtual bench"
+ width: 680
+ height: 600
+ Column {
+ spacing: 8
+  Label { id: hint text: "Virtual endpoint only / 9600 8N1" width: 410 height: 32 }
+  VisaResource { id: port readOnly: false text: "VIRTUAL_ONLY" width: 410 height: 32 }
+  Numeric { id: status value: 0 readOnly: true width: 410 height: 32 }
+ }
+}

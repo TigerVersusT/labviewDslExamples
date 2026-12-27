@@ -1,0 +1,15 @@
+RootPanel {
+ id: bench
+ title: "Virtual bench"
+ width: 680
+ height: 600
+ Column {
+ spacing: 8
+  Numeric { id: power value: 60 width: 410 height: 32 }
+  Numeric { id: seconds value: 10 width: 410 height: 32 }
+  Numeric { id: count value: 1 width: 410 height: 32 }
+  Button { id: encode text: "encode" mechanicalAction: "switch" width: 410 height: 32 }
+  String { id: hexout readOnly: true text: "" multiline: true width: 410 height: 32 }
+  Numeric { id: length value: 0 readOnly: true width: 410 height: 32 }
+ }
+}

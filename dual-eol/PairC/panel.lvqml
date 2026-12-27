@@ -1,0 +1,14 @@
+RootPanel { id: test title: "Dual station - offline MSEQ" width: 760 height: 850
+Column {
+Button { id: go text: "Run" mechanicalAction: "switch" }
+String { id: folder text: "" readOnly: false width: 650 }
+String { id: src text: "normal.mseq" readOnly: false width: 650 }
+String { id: dst text: "0" readOnly: false width: 650 }
+String { id: value text: "idle" readOnly: true width: 650 }
+Numeric { id: status representation: "f64" value: -1 readOnly: true }
+String { id: left text: "DEMO0000000000000001" readOnly: false width: 400 }
+String { id: right text: "DEMO0000000000000002" readOnly: false width: 400 }
+Numeric { id: done representation: "f64" value: 0 readOnly: true }
+Numeric { id: code representation: "f64" value: -1 readOnly: true }
+}
+}

@@ -1,0 +1,64 @@
+{
+  "format": "labviewdsl.ui-symbols",
+  "namespace": "promosxy",
+  "next_id": 12,
+  "retired": [],
+  "schema_version": 2,
+  "symbols": {
+    "promosxy.autoScale": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 1
+    },
+    "promosxy.captionA": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 2
+    },
+    "promosxy.captionB": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 3
+    },
+    "promosxy.captionC": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 4
+    },
+    "promosxy.channelPage": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 5
+    },
+    "promosxy.sideToggle": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 6
+    },
+    "promosxy.status": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 7
+    },
+    "promosxy.traceA": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 8
+    },
+    "promosxy.traceB": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 9
+    },
+    "promosxy.traceC": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 10
+    },
+    "promosxy.xy": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 11
+    }
+  }
+}

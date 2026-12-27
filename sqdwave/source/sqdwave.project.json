@@ -1,0 +1,36 @@
+{
+  "format": "labviewdsl.project",
+  "schema_version": 2,
+  "name": "sqdwave",
+  "namespace": "sqdwave",
+  "ui": "sqdwave.lvqml",
+  "cdsl_sources": [
+    "application.cdsl.c"
+  ],
+  "native_sources": [
+    "wave_core.c",
+    "npz_write.c"
+  ],
+  "native_libraries": [
+    "ws2_32.lib"
+  ],
+  "include_directories": [
+    "../../contracts"
+  ],
+  "symbols_lock": ".labviewdsl/sqdwave.symbols.json",
+  "business_target": "native-dll",
+  "build_profile": "development-shared-helpers",
+  "verification": {
+    "native_spec": "sqdwave.acceptance.json"
+  },
+  "runtime_abi_major": 2,
+  "source_profile": {
+    "platform": "windows",
+    "architecture": "x86",
+    "c_standard": "c11"
+  },
+  "labview_profile": {
+    "minimum_version": "26.1.0",
+    "architecture": "x86"
+  }
+}

@@ -1,0 +1,271 @@
+block FindControl
+input list : AsmControls
+input iteration : i32
+input label : utf8
+input output : bool
+input chosen : i32
+input seen : i32
+input state : error
+output chosen_next : i32
+output seen_next : i32
+output state_next : error
+shift chosen wired
+shift seen wired
+shift state wired
+const one : i32 = 1
+node at = index AsmControls
+node name = ControlName
+node dir = IsOutput
+node same = Equal
+node right = equal bool
+node match = And
+node choose = select i32
+node inc = Add
+node countUp = select i32
+wire list -> at.array
+wire iteration -> at.i
+wire at.item -> name.ref
+wire at.item -> dir.ref
+wire state -> name.err
+wire name.error -> dir.err
+wire dir.error -> state_next
+wire name.text -> same.x
+wire label -> same.y
+wire dir.indicator -> right.x
+wire output -> right.y
+wire same.result -> match.x
+wire right.result -> match.y
+wire match.result -> choose.selector
+wire iteration -> choose.true
+wire chosen -> choose.false
+wire choose.result -> chosen_next
+wire seen -> inc.x
+wire one.value -> inc.y
+wire match.result -> countUp.selector
+wire inc.result -> countUp.true
+wire seen -> countUp.false
+wire countUp.result -> seen_next
+endblock
+block Change
+input original : variant
+input payload : utf8
+input ei : error
+output changed : variant
+output eo : error
+node split = VariantParts
+node make = FromParts
+wire original -> split.value
+wire split.schema -> make.schema
+wire payload -> make.bytes
+wire ei -> make.err
+wire make.value -> changed
+wire make.error -> eo
+endblock
+block Keep
+input original : variant
+input payload : utf8
+input ei : error
+output changed : variant
+output eo : error
+wire original -> changed
+wire ei -> eo
+endblock
+block Each
+input iteration : i32
+input controls : AsmControls
+input table : utf8
+input status : bool
+input chain : error
+output status_next : bool
+output chain_next : error
+shift status wired
+shift chain wired
+const stride : i32 = 256
+const nameStart : i32 = 3
+const dataStart : i32 = 67
+const zero : i32 = 0
+const one : i32 = 1
+const two : i32 = 2
+node base = numeric_multiply_i32
+node bytes = bytes
+node nl = index AsmBytes
+node di = Add
+node dl = index AsmBytes
+node fi = Add
+node flag = index AsmBytes
+node nameSize = ByteInt
+node dataSize = ByteInt
+node mode = ByteInt
+node np = Add
+node dp = Add
+node name = Substring
+node data = Substring
+const absent : i32 = -1
+node len = size AsmControls
+node outdir = compare_equal_i32
+node lookup = for FindControl
+node unique = compare_equal_i32
+node idx = select i32
+node ref = index AsmControls
+node get = ReadValue
+node typed = compare_equal_i32
+node act = case Change Keep
+node write = WriteValue
+node read = ReadValue
+node actual = VariantBytes
+node expected = VariantBytes
+node eq = Equal
+node both = And
+wire iteration -> base.x
+wire stride.value -> base.y
+wire table -> bytes.string
+wire bytes.bytes -> nl.array
+wire bytes.bytes -> dl.array
+wire bytes.bytes -> flag.array
+wire base.result -> nl.i
+wire base.result -> di.x
+wire one.value -> di.y
+wire di.result -> dl.i
+wire base.result -> fi.x
+wire two.value -> fi.y
+wire fi.result -> flag.i
+wire flag.item -> mode.number
+wire nl.item -> nameSize.number
+wire dl.item -> dataSize.number
+wire base.result -> np.x
+wire nameStart.value -> np.y
+wire base.result -> dp.x
+wire dataStart.value -> dp.y
+wire table -> name.string
+wire table -> data.string
+wire np.result -> name.start
+wire dp.result -> data.start
+wire nameSize.result -> name.count
+wire dataSize.result -> data.count
+wire mode.result -> typed.x
+wire two.value -> typed.y
+wire mode.result -> outdir.x
+wire zero.value -> outdir.y
+wire controls -> len.array
+wire len.size -> lookup.count
+wire controls -> lookup.list
+wire name.value -> lookup.label
+wire outdir.result -> lookup.output
+wire absent.value -> lookup.chosen_init
+wire zero.value -> lookup.seen_init
+wire chain -> lookup.state_init
+wire lookup.seen_out -> unique.x
+wire one.value -> unique.y
+wire unique.result -> idx.selector
+wire lookup.chosen_out -> idx.true
+wire absent.value -> idx.false
+wire controls -> ref.array
+wire idx.result -> ref.i
+wire lookup.state_out -> get.err
+wire ref.item -> get.ref
+wire typed.result -> act.selector
+wire get.value -> act.original
+wire data.value -> act.payload
+wire get.error -> act.ei
+wire ref.item -> write.ref
+wire act.changed -> write.value
+wire act.eo -> write.err
+wire write.error -> read.err
+wire ref.item -> read.ref
+wire read.error -> chain_next
+wire read.value -> actual.value
+wire act.changed -> expected.value
+wire actual.bytes -> eq.x
+wire expected.bytes -> eq.y
+wire status -> both.x
+wire eq.result -> both.y
+wire both.result -> status_next
+endblock
+block Collect
+input controls : AsmControls
+input iteration : i32
+input buffer : utf8
+input chain : error
+output buffer_next : utf8
+output chain_next : error
+shift buffer wired
+shift chain wired
+node at = index AsmControls
+node label = ControlName
+node dir = IsOutput
+node val = ReadValue
+node bytes = VariantBytes
+node key = PackText
+node data = PackText
+node first = Concat
+node last = Concat
+node out = select utf8
+wire controls -> at.array
+wire iteration -> at.i
+wire at.item -> label.ref
+wire at.item -> dir.ref
+wire at.item -> val.ref
+wire chain -> label.err
+wire label.error -> dir.err
+wire dir.error -> val.err
+wire val.value -> bytes.value
+wire label.text -> key.data
+wire val.error -> key.err
+wire key.error -> data.err
+wire bytes.bytes -> data.data
+wire data.error -> chain_next
+wire buffer -> first.left
+wire key.bytes -> first.right
+wire first.string -> last.left
+wire data.bytes -> last.right
+wire dir.indicator -> out.selector
+wire last.string -> out.true
+wire buffer -> out.false
+wire out.result -> buffer_next
+endblock
+vi InvokeDeviceC
+input file : utf8
+input table : utf8
+input n : i32
+input err : error
+output result : utf8
+output error : error
+const yes : bool = true
+const no : bool = false
+const empty : utf8 = ""
+node path = Path
+node open = Clone
+node controls = Controls
+node visit = for Each
+node go = Run
+node count = size AsmControls
+node collect = for Collect
+node guard = select utf8
+node close = Close
+wire file -> path.string
+wire path.path -> open.path
+wire err -> open.err
+wire open.ref -> controls.ref
+wire controls.items -> visit.controls
+wire table -> visit.table
+wire n -> visit.count
+wire yes.value -> visit.status_init
+wire open.error -> controls.err
+wire controls.error -> visit.chain_init
+wire open.ref -> go.ref
+wire visit.chain_out -> go.err
+wire yes.value -> go.wait
+wire no.value -> go.dispose
+wire controls.items -> count.array
+wire count.size -> collect.count
+wire controls.items -> collect.controls
+wire empty.value -> collect.buffer_init
+wire go.error -> collect.chain_init
+wire visit.status_out -> guard.selector
+wire collect.buffer_out -> guard.true
+wire empty.value -> guard.false
+wire guard.result -> result
+wire open.ref -> close.ref
+wire collect.chain_out -> close.err
+wire close.error -> error
+end

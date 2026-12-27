@@ -1,0 +1,12 @@
+RootPanel { id: test title: "Assembly station" width: 760 height: 850
+Column {
+Button { id: go text: "Run" mechanicalAction: "switch" }
+String { id: src text: "" readOnly: false width: 650 }
+String { id: dst text: "" readOnly: false width: 650 }
+String { id: value text: "idle" readOnly: true width: 650 }
+Numeric { id: status representation: "f64" value: -1 readOnly: true }
+
+Numeric { id: done representation: "f64" value: 0 readOnly: true }
+Numeric { id: code representation: "f64" value: -1 readOnly: true }
+}
+}

@@ -1,0 +1,146 @@
+block Poll
+input a : AsmVIRef
+input b : AsmVIRef
+input iteration : i32
+input ei : error
+output stop : bool
+output idle : bool
+output eo : error
+const ms : i32 = 5
+const limit : i32 = 50000
+const endstate : i32 = 3
+node nap = Wait
+node one = State
+node two = State
+node test1 = compare_equal_i32
+node test2 = compare_equal_i32
+node both = And
+node late = compare_greater_i32
+node done = logic_or_bool
+wire ms.value -> nap.ms
+wire a -> one.ref
+wire b -> two.ref
+wire ei -> one.err
+wire one.error -> two.err
+wire two.error -> eo
+wire one.state -> test1.x
+wire endstate.value -> test1.y
+wire two.state -> test2.x
+wire endstate.value -> test2.y
+wire test1.result -> both.x
+wire test2.result -> both.y
+wire iteration -> late.x
+wire limit.value -> late.y
+wire both.result -> done.x
+wire late.result -> done.y
+wire done.result -> stop
+wire both.result -> idle
+endblock
+vi TwinsPairC
+input path : utf8
+input left : utf8
+input right : utf8
+input err : error
+output result : utf8
+output error : error
+const off : bool = false
+const pin : utf8 = "in"
+const outpin : utf8 = "out"
+const fallback : utf8 = ""
+const running : i32 = 2
+const fail : utf8 = "#not-parallel"
+const sep : utf8 = "|"
+node path1 = Path
+node a = Clone
+node b = Clone
+node put1 = SetText
+node put2 = SetText
+node start1 = Run
+node start2 = Run
+node s1 = State
+node s2 = State
+node s3 = State
+node seen1 = compare_equal_i32
+node seen2 = compare_equal_i32
+node seen3 = compare_equal_i32
+node together = And
+node again = And
+node poll = while Poll
+node valid = And
+node read1 = Get
+node read2 = Get
+node one = AsText
+node two = AsText
+node join1 = Concat
+node join2 = Concat
+node guard = select utf8
+node end1 = Close
+node end2 = Close
+wire path -> path1.string
+wire path1.path -> a.path
+wire path1.path -> b.path
+wire err -> a.err
+wire a.error -> b.err
+wire b.error -> put1.err
+wire a.ref -> put1.ref
+wire b.ref -> put2.ref
+wire left -> put1.value
+wire right -> put2.value
+wire pin.value -> put1.name
+wire pin.value -> put2.name
+wire put1.error -> put2.err
+wire put2.error -> start1.err
+wire a.ref -> start1.ref
+wire b.ref -> start2.ref
+wire off.value -> start1.wait
+wire off.value -> start2.wait
+wire off.value -> start1.dispose
+wire off.value -> start2.dispose
+wire start1.error -> start2.err
+wire start2.error -> s1.err
+wire a.ref -> s1.ref
+wire b.ref -> s2.ref
+wire a.ref -> s3.ref
+wire s1.error -> s2.err
+wire s2.error -> s3.err
+wire s1.state -> seen1.x
+wire s2.state -> seen2.x
+wire s3.state -> seen3.x
+wire running.value -> seen1.y
+wire running.value -> seen2.y
+wire running.value -> seen3.y
+wire seen1.result -> together.x
+wire seen2.result -> together.y
+wire together.result -> again.x
+wire seen3.result -> again.y
+wire a.ref -> poll.a
+wire b.ref -> poll.b
+wire s3.error -> poll.ei
+wire again.result -> valid.x
+wire poll.idle -> valid.y
+wire poll.eo -> read1.err
+wire a.ref -> read1.ref
+wire b.ref -> read2.ref
+wire outpin.value -> read1.name
+wire outpin.value -> read2.name
+wire read1.error -> read2.err
+wire read2.error -> one.err
+wire one.error -> two.err
+wire read1.value -> one.value
+wire read2.value -> two.value
+wire fallback.value -> one.type
+wire fallback.value -> two.type
+wire one.data -> join1.left
+wire sep.value -> join1.right
+wire join1.string -> join2.left
+wire two.data -> join2.right
+wire valid.result -> guard.selector
+wire join2.string -> guard.true
+wire fail.value -> guard.false
+wire guard.result -> result
+wire a.ref -> end1.ref
+wire b.ref -> end2.ref
+wire two.error -> end1.err
+wire end1.error -> end2.err
+wire end2.error -> error
+end

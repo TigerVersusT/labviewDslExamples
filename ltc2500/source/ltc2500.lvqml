@@ -1,0 +1,130 @@
+RootPanel { id: ltc2500 title: "UDP ADC 数据采集上位机" width: 1380 height: 1240 padding: 12
+ Column { spacing: 8
+  Row { spacing: 8
+   BooleanIndicator { id: udpOn text: "UDP" value: false width: 80 height: 32 }
+   BooleanIndicator { id: capturing text: "采集" value: false width: 80 height: 32 }
+   BooleanIndicator { id: complete text: "完成" value: false width: 80 height: 32 }
+   BooleanIndicator { id: paused text: "暂停" value: false width: 80 height: 32 }
+   String { id: linkText text: "UDP 未打开" readOnly: true width: 720 height: 32 }
+  }
+  String { id: status text: "就绪。请先打开 UDP。" readOnly: true width: 1340 height: 32 }
+  Tabs { id: pages width: 1340 height: 1040
+   TabPage { id: wavePage title: "波形"
+    Column { spacing: 8
+     Row { spacing: 8
+      Label { id: labWin text: "时间窗" width: 56 height: 28 }
+      Enum { id: timeWin currentIndex: 13 width: 110 height: 36 options: ["1 us", "2 us", "5 us", "10 us", "20 us", "50 us", "100 us", "200 us", "500 us", "1 ms", "2 ms", "5 ms", "10 ms", "20 ms", "50 ms", "100 ms", "200 ms", "500 ms", "1 s", "2 s", "5 s", "10 s", "30 s", "60 s"] }
+      Label { id: labVolt text: "电压量程" width: 70 height: 28 }
+      Enum { id: voltRange currentIndex: 5 width: 130 height: 36 options: ["自动", "+/-0.5 V", "+/-1 V", "+/-2 V", "+/-4 V", "+/-4.096 V", "+/-5 V"] }
+      Button { id: pauseBtn text: "暂停显示" mechanicalAction: "switch" width: 110 height: 36 }
+      Button { id: zoomIn text: "Y放大" mechanicalAction: "switch" width: 80 height: 36 }
+      Button { id: zoomOut text: "Y缩小" mechanicalAction: "switch" width: 80 height: 36 }
+      Button { id: resetView text: "恢复视野" mechanicalAction: "switch" width: 100 height: 36 }
+     }
+     WaveformGraph { id: wave width: 1280 height: 460 plotCount: 1 plotNames: ["电压"] plotColors: ["#2563EB"] interactive: true maxSamples: 1048576 xAxisTitle: "时间 (s)" yAxisTitle: "电压 (V)" }
+     Label { id: hint text: "1 秒窗口按 100 万个原始点绘制。色带是许多周期叠在同一列像素上，时间窗调到 20 ms 可看见单个周期。" width: 1280 height: 28 }
+     Row { spacing: 8
+      Label { id: labT1 text: "T1 ms" width: 52 height: 28 }
+      Numeric { id: t1 value: 0 representation: "f64" width: 100 height: 36 }
+      Button { id: t1Left text: "T1-" mechanicalAction: "switch" width: 52 height: 36 }
+      Button { id: t1Right text: "T1+" mechanicalAction: "switch" width: 52 height: 36 }
+      Label { id: labT2 text: "T2 ms" width: 52 height: 28 }
+      Numeric { id: t2 value: 1 representation: "f64" width: 100 height: 36 }
+      Button { id: t2Left text: "T2-" mechanicalAction: "switch" width: 52 height: 36 }
+      Button { id: t2Right text: "T2+" mechanicalAction: "switch" width: 52 height: 36 }
+      Label { id: labDt text: "dT s" width: 40 height: 28 }
+      Numeric { id: deltaT value: 0.001 representation: "f64" readOnly: true width: 110 height: 36 }
+      Label { id: labF text: "Hz" width: 24 height: 28 }
+      Numeric { id: freqHz value: 1000 representation: "f64" readOnly: true width: 110 height: 36 }
+     }
+     Row { spacing: 8
+      Label { id: labV1 text: "V1" width: 28 height: 28 }
+      Numeric { id: v1 value: -1 representation: "f64" width: 100 height: 36 }
+      Button { id: v1Down text: "V1-" mechanicalAction: "switch" width: 52 height: 36 }
+      Button { id: v1Up text: "V1+" mechanicalAction: "switch" width: 52 height: 36 }
+      Label { id: labV2 text: "V2" width: 28 height: 28 }
+      Numeric { id: v2 value: 1 representation: "f64" width: 100 height: 36 }
+      Button { id: v2Down text: "V2-" mechanicalAction: "switch" width: 52 height: 36 }
+      Button { id: v2Up text: "V2+" mechanicalAction: "switch" width: 52 height: 36 }
+      Label { id: labDv text: "dV" width: 28 height: 28 }
+      Numeric { id: deltaV value: 2 representation: "f64" readOnly: true width: 100 height: 36 }
+      Label { id: labVat1 text: "V(T1)" width: 48 height: 28 }
+      Numeric { id: vAtT1 value: 0 representation: "f64" readOnly: true width: 110 height: 36 }
+      Label { id: labVat2 text: "V(T2)" width: 48 height: 28 }
+      Numeric { id: vAtT2 value: 0 representation: "f64" readOnly: true width: 110 height: 36 }
+     }
+     Row { spacing: 8
+      Label { id: labShown text: "显示点数" width: 70 height: 28 }
+      Numeric { id: displayCount value: 0 representation: "f64" readOnly: true width: 120 height: 36 }
+      Label { id: labDmin text: "显示最小" width: 70 height: 28 }
+      Numeric { id: dispMin value: 0 representation: "f64" readOnly: true width: 120 height: 36 }
+      Label { id: labDmax text: "显示最大" width: 70 height: 28 }
+      Numeric { id: dispMax value: 0 representation: "f64" readOnly: true width: 120 height: 36 }
+     }
+     String { id: axisNote text: "时间窗只改变显示，不改变采样率。" readOnly: true width: 1280 height: 32 }
+    }
+   }
+   TabPage { id: capPage title: "采集"
+    Column { spacing: 8
+     Row { spacing: 8
+      Label { id: labIp text: "FPGA IP" width: 70 height: 28 }
+      String { id: fpgaIp text: "192.168.1.10" readOnly: false width: 180 height: 32 }
+      Label { id: labPort text: "端口" width: 40 height: 28 }
+      Numeric { id: udpPort value: 1234 representation: "f64" width: 100 height: 36 }
+      Label { id: labEndian text: "字节序" width: 56 height: 28 }
+      Enum { id: endianMode currentIndex: 0 width: 120 height: 36 options: ["自动识别", "大端序", "小端序"] }
+      String { id: endianText text: "自动识别" readOnly: true width: 120 height: 32 }
+     }
+     Row { spacing: 8
+      Button { id: openUdp text: "打开 UDP" mechanicalAction: "switch" width: 120 height: 36 }
+      Button { id: closeUdp text: "关闭 UDP" mechanicalAction: "switch" width: 120 height: 36 }
+      Label { id: labCap text: "采集时长" width: 70 height: 28 }
+      Enum { id: capTime currentIndex: 0 width: 100 height: 36 options: ["1 s", "2 s", "5 s", "10 s", "60 s"] }
+      Button { id: startCap text: "开始采集" mechanicalAction: "switch" width: 120 height: 36 }
+      Button { id: stopCap text: "停止" mechanicalAction: "switch" width: 90 height: 36 }
+      Button { id: clearData text: "清空" mechanicalAction: "switch" width: 90 height: 36 }
+      Button { id: selfTest text: "协议自检" mechanicalAction: "switch" width: 110 height: 36 }
+      Button { id: sim1s text: "演示1秒" mechanicalAction: "switch" width: 110 height: 36 }
+     }
+     String { id: capText text: "未采集" readOnly: true width: 1280 height: 32 }
+     Row { spacing: 8
+      Label { id: labRx text: "收到包" width: 56 height: 28 }
+      Numeric { id: rxPackets value: 0 representation: "f64" readOnly: true width: 110 height: 36 }
+      Label { id: labValid text: "有效包" width: 56 height: 28 }
+      Numeric { id: validPackets value: 0 representation: "f64" readOnly: true width: 110 height: 36 }
+      Label { id: labBad text: "坏包" width: 40 height: 28 }
+      Numeric { id: badPackets value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+      Label { id: labLost text: "丢包" width: 40 height: 28 }
+      Numeric { id: lostPackets value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+     }
+     Row { spacing: 8
+      Label { id: labDup text: "重复包" width: 56 height: 28 }
+      Numeric { id: dupPackets value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+      Label { id: labDrop text: "丢弃" width: 40 height: 28 }
+      Numeric { id: dropPackets value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+      Label { id: labCount text: "采样点" width: 56 height: 28 }
+      Numeric { id: sampleCount value: 0 representation: "f64" readOnly: true width: 130 height: 36 }
+      Label { id: labTarget text: "目标点" width: 56 height: 28 }
+      Numeric { id: targetCount value: 1000000 representation: "f64" readOnly: true width: 130 height: 36 }
+      Label { id: labParser text: "自检" width: 40 height: 28 }
+      Numeric { id: parserOk value: 0 representation: "f64" readOnly: true width: 70 height: 36 }
+     }
+    }
+   }
+   TabPage { id: filePage title: "文件"
+    Column { spacing: 8
+     Row { spacing: 8
+      Button { id: saveCsv text: "保存 CSV" mechanicalAction: "switch" width: 120 height: 36 }
+      PathPicker { id: csvPath mode: "saveFile" prompt: "保存 CSV" text: "D:\\labviewdsl\\adc_capture\\adc_data.csv" width: 1100 height: 36 }
+     }
+     Row { spacing: 8
+      Button { id: savePng text: "保存 PNG" mechanicalAction: "switch" width: 120 height: 36 }
+      PathPicker { id: pngPath mode: "saveFile" prompt: "保存 PNG" text: "D:\\labviewdsl\\adc_capture\\adc_waveform.png" width: 1100 height: 36 }
+     }
+     String { id: fileText text: "" readOnly: true width: 1280 height: 32 }
+     Label { id: fileHint text: "CSV 保存整段采集。PNG 保存当前时间窗、时间游标和电压游标。目录不存在时会自动创建。" width: 1280 height: 28 }
+    }
+   }
+  }
+ }
+}

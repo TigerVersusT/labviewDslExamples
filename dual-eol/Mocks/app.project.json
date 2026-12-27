@@ -1,0 +1,15 @@
+{
+  "namespace": "probe",
+  "ui": "panel.lvqml",
+  "cdsl_sources": [
+    "main.cdsl.c"
+  ],
+  "native_vi_name": "MockPanel",
+  "ui_style": "flat-demo",
+  "subvi_reentrancy": {
+    "Echo": "preallocated_clone"
+  },
+  "assembly_sources": [
+    "echo.lvasm"
+  ]
+}

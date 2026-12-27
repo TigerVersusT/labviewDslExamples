@@ -1,0 +1,9 @@
+vi Echo
+input serial : utf8
+output result : utf8
+const blank : utf8 = ""
+node join = Concat
+wire serial -> join.left
+wire blank.value -> join.right
+wire join.string -> result
+end

@@ -1,0 +1,13 @@
+vi EncodeDeviceC
+input number : f64
+input err : error
+output result : utf8
+output error : error
+node cast = ToUnsigned
+node pack = FlattenCount
+wire number -> cast.number
+wire cast.result -> pack.data
+wire err -> pack.err
+wire pack.bytes -> result
+wire pack.error -> error
+end

@@ -1,0 +1,6 @@
+.labx/
+__pycache__/
+*.jsonl
+*.lvps
+*.aliases
+*.lvlps

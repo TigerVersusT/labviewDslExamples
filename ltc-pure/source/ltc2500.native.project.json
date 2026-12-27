@@ -1,0 +1,8 @@
+{
+  "namespace": "ltc2500_native",
+  "ui": "ltc2500.native.lvqml",
+  "cdsl_sources": ["application.native.cdsl.c"],
+  "native_vi_name": "Ltc2500NativeCapture",
+  "native_vi_compact_layout": true,
+  "native_vi_cleanup": false
+}

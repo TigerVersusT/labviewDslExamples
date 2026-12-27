@@ -1,0 +1,1 @@
+{"namespace": "probe", "ui": "panel.lvqml", "cdsl_sources": ["main.cdsl.c"], "ui_style": "flat-demo", "native_vi_name": "StationDeviceC", "subvi_reentrancy": {"DispatchDeviceC": "preallocated_clone"}, "assembly_sources": ["unit0.lvasm", "unit1.lvasm", "unit2.lvasm"]}

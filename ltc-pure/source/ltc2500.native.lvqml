@@ -1,0 +1,61 @@
+RootPanel { id: ltc2500_native title: "LTC2500 原生 UDP 接收"
+    Column { spacing: 8
+        Row { spacing: 8
+            Label { id: portLabel text: "本地 UDP 端口" }
+            Numeric { id: udpPort value: 1234 representation: "f64" }
+            Label { id: fpgaLabel text: "FPGA 地址 / 端口" }
+            String { id: fpgaIp text: "192.168.1.10" readOnly: false }
+            Numeric { id: fpgaPort value: 1234 representation: "f64" }
+            Button { id: openUdp text: "打开 UDP" mechanicalAction: "switch" }
+            Button { id: closeUdp text: "关闭 UDP" mechanicalAction: "switch" }
+            Enum { id: capTime currentIndex: 0 options: ["1 s", "2 s", "5 s", "10 s", "60 s"] }
+            Button { id: startCap text: "开始采集" mechanicalAction: "switch" }
+            Button { id: stopCap text: "停止采集" mechanicalAction: "switch" }
+        }
+        Row { spacing: 8
+            BooleanIndicator { id: ready text: "控制循环就绪" value: false }
+            BooleanIndicator { id: udpOn text: "UDP 已打开" value: false }
+            BooleanIndicator { id: capturing text: "正在接收" value: false }
+            Label { id: errorLabel text: "UDP 错误码" }
+            Numeric { id: udpError value: 0 representation: "f64" readOnly: true }
+        }
+        Row { spacing: 8
+            Column { Label { id: validLabel text: "有效包" }
+                Numeric { id: validPackets value: 0 representation: "f64" readOnly: true } }
+            Column { Label { id: badLabel text: "异常包" }
+                Numeric { id: badPackets value: 0 representation: "f64" readOnly: true } }
+            Column { Label { id: sampleLabel text: "采样点数" }
+                Numeric { id: sampleCount value: 0 representation: "f64" readOnly: true } }
+            Column { Label { id: sequenceLabel text: "最近包序号" }
+                Numeric { id: lastSequence value: -1 representation: "f64" readOnly: true } }
+            Column { Label { id: voltageLabel text: "最近样本 (V)" }
+                Numeric { id: lastVoltage value: 0 representation: "f64" readOnly: true } }
+        }
+        Row { spacing: 8
+            BooleanIndicator { id: complete text: "采集完成" value: false }
+            Label { id: duplicateLabel text: "重复包" }
+            Numeric { id: duplicates value: 0 representation: "f64" readOnly: true }
+            Label { id: missingLabel text: "待收包" }
+            Numeric { id: missing value: 0 representation: "f64" readOnly: true }
+        }
+        WaveformGraph { id: wave width: 1000 height: 380 plotCount: 1 plotNames: ["电压"] interactive: true maxSamples: 4096 xAxisTitle: "时间 (s)" yAxisTitle: "电压 (V)" }
+        Row { spacing: 8
+            Label { id: windowLabel text: "起点 (ms)，-1 表示查看末尾" }
+            Numeric { id: windowStart value: -1 representation: "f64" }
+            Button { id: showWindow text: "查看波形" mechanicalAction: "switch" }
+        }
+        Row { spacing: 8
+            Label { id: archiveLabel text: "采集缓存文件" }
+            String { id: archivePath text: "" width: 340 readOnly: false }
+            Numeric { id: archiveError value: -1 representation: "f64" readOnly: true }
+        }
+        Row { spacing: 8
+            String { id: csvPath text: "" width: 300 readOnly: false }
+            Button { id: saveCsv text: "导出 CSV" mechanicalAction: "switch" }
+            Numeric { id: csvError value: -1 representation: "f64" readOnly: true }
+            String { id: pngPath text: "" width: 300 readOnly: false }
+            Button { id: savePng text: "导出 PNG" mechanicalAction: "switch" }
+            Numeric { id: pngError value: -1 representation: "f64" readOnly: true }
+        }
+    }
+}

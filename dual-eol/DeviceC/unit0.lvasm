@@ -1,0 +1,11 @@
+vi SignedDeviceC
+input number : i32
+input err : error
+output result : utf8
+output error : error
+node pack = Flatten
+wire number -> pack.data
+wire err -> pack.err
+wire pack.bytes -> result
+wire pack.error -> error
+end

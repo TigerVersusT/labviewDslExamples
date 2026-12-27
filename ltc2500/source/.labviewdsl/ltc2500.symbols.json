@@ -1,0 +1,479 @@
+{
+  "format": "labviewdsl.ui-symbols",
+  "schema_version": 2,
+  "namespace": "ltc2500",
+  "next_id": 95,
+  "symbols": {
+    "ltc2500.axisNote": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 1
+    },
+    "ltc2500.badPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 2
+    },
+    "ltc2500.capPage": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 3
+    },
+    "ltc2500.capText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 4
+    },
+    "ltc2500.capTime": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 5
+    },
+    "ltc2500.capturing": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 6
+    },
+    "ltc2500.clearData": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 7
+    },
+    "ltc2500.closeUdp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 8
+    },
+    "ltc2500.complete": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 9
+    },
+    "ltc2500.csvPath": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 10
+    },
+    "ltc2500.deltaT": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 11
+    },
+    "ltc2500.deltaV": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 12
+    },
+    "ltc2500.dispMax": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 13
+    },
+    "ltc2500.dispMin": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 14
+    },
+    "ltc2500.displayCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 15
+    },
+    "ltc2500.dropPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 16
+    },
+    "ltc2500.dupPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 17
+    },
+    "ltc2500.endianMode": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 18
+    },
+    "ltc2500.endianText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 19
+    },
+    "ltc2500.fileHint": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 20
+    },
+    "ltc2500.filePage": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 21
+    },
+    "ltc2500.fileText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 22
+    },
+    "ltc2500.fpgaIp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 23
+    },
+    "ltc2500.freqHz": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 24
+    },
+    "ltc2500.hint": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 25
+    },
+    "ltc2500.labBad": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 26
+    },
+    "ltc2500.labCap": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 27
+    },
+    "ltc2500.labCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 28
+    },
+    "ltc2500.labDmax": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 29
+    },
+    "ltc2500.labDmin": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 30
+    },
+    "ltc2500.labDrop": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 31
+    },
+    "ltc2500.labDt": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 32
+    },
+    "ltc2500.labDup": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 33
+    },
+    "ltc2500.labDv": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 34
+    },
+    "ltc2500.labEndian": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 35
+    },
+    "ltc2500.labF": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 36
+    },
+    "ltc2500.labIp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 37
+    },
+    "ltc2500.labLost": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 38
+    },
+    "ltc2500.labParser": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 39
+    },
+    "ltc2500.labPort": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 40
+    },
+    "ltc2500.labRx": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 41
+    },
+    "ltc2500.labShown": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 42
+    },
+    "ltc2500.labT1": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 43
+    },
+    "ltc2500.labT2": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 44
+    },
+    "ltc2500.labTarget": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 45
+    },
+    "ltc2500.labV1": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 46
+    },
+    "ltc2500.labV2": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 47
+    },
+    "ltc2500.labValid": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 48
+    },
+    "ltc2500.labVat1": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 49
+    },
+    "ltc2500.labVat2": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 50
+    },
+    "ltc2500.labVolt": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 51
+    },
+    "ltc2500.labWin": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 52
+    },
+    "ltc2500.linkText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 53
+    },
+    "ltc2500.lostPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 54
+    },
+    "ltc2500.openUdp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 55
+    },
+    "ltc2500.pages": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 56
+    },
+    "ltc2500.parserOk": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 57
+    },
+    "ltc2500.pauseBtn": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 58
+    },
+    "ltc2500.paused": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 59
+    },
+    "ltc2500.pngPath": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 60
+    },
+    "ltc2500.resetView": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 61
+    },
+    "ltc2500.rxPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 62
+    },
+    "ltc2500.sampleCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 63
+    },
+    "ltc2500.saveCsv": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 64
+    },
+    "ltc2500.savePng": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 65
+    },
+    "ltc2500.selfTest": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 66
+    },
+    "ltc2500.sim1s": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 67
+    },
+    "ltc2500.startCap": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 68
+    },
+    "ltc2500.status": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 69
+    },
+    "ltc2500.stopCap": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 70
+    },
+    "ltc2500.t1": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 71
+    },
+    "ltc2500.t1Left": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 72
+    },
+    "ltc2500.t1Right": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 73
+    },
+    "ltc2500.t2": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 74
+    },
+    "ltc2500.t2Left": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 75
+    },
+    "ltc2500.t2Right": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 76
+    },
+    "ltc2500.targetCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 77
+    },
+    "ltc2500.timeWin": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 78
+    },
+    "ltc2500.udpOn": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 79
+    },
+    "ltc2500.udpPort": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 80
+    },
+    "ltc2500.v1": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 81
+    },
+    "ltc2500.v1Down": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 82
+    },
+    "ltc2500.v1Up": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 83
+    },
+    "ltc2500.v2": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 84
+    },
+    "ltc2500.v2Down": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 85
+    },
+    "ltc2500.v2Up": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 86
+    },
+    "ltc2500.vAtT1": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 87
+    },
+    "ltc2500.vAtT2": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 88
+    },
+    "ltc2500.validPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 89
+    },
+    "ltc2500.voltRange": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 90
+    },
+    "ltc2500.wave": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 91
+    },
+    "ltc2500.wavePage": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 92
+    },
+    "ltc2500.zoomIn": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 93
+    },
+    "ltc2500.zoomOut": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 94
+    }
+  },
+  "retired": []
+}

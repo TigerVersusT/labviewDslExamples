@@ -1,0 +1,339 @@
+{
+  "format": "labviewdsl.ui-symbols",
+  "namespace": "sqdwave",
+  "next_id": 67,
+  "retired": [],
+  "schema_version": 2,
+  "symbols": {
+    "sqdwave.adc": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 1
+    },
+    "sqdwave.adcPp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 2
+    },
+    "sqdwave.adcRms": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 3
+    },
+    "sqdwave.adcStats": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 4
+    },
+    "sqdwave.adcVpp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 5
+    },
+    "sqdwave.badPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 6
+    },
+    "sqdwave.capDur": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 7
+    },
+    "sqdwave.complete": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 8
+    },
+    "sqdwave.csvPath": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 9
+    },
+    "sqdwave.cursorText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 10
+    },
+    "sqdwave.delayType": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 11
+    },
+    "sqdwave.demod": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 12
+    },
+    "sqdwave.demodPp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 13
+    },
+    "sqdwave.demodRms": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 14
+    },
+    "sqdwave.demodStats": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 15
+    },
+    "sqdwave.discontinuous": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 16
+    },
+    "sqdwave.dispWin": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 17
+    },
+    "sqdwave.dupPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 18
+    },
+    "sqdwave.flagText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 19
+    },
+    "sqdwave.fpgaIp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 20
+    },
+    "sqdwave.freqText": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 21
+    },
+    "sqdwave.fullView": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 22
+    },
+    "sqdwave.hint": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 23
+    },
+    "sqdwave.hostDrops": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 24
+    },
+    "sqdwave.integral": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 25
+    },
+    "sqdwave.integralPp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 26
+    },
+    "sqdwave.integralRms": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 27
+    },
+    "sqdwave.integralStats": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 28
+    },
+    "sqdwave.labAdcPp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 29
+    },
+    "sqdwave.labBad": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 30
+    },
+    "sqdwave.labCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 31
+    },
+    "sqdwave.labDelay": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 32
+    },
+    "sqdwave.labDemPp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 33
+    },
+    "sqdwave.labDrop": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 34
+    },
+    "sqdwave.labDup": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 35
+    },
+    "sqdwave.labFpga": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 36
+    },
+    "sqdwave.labIntPp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 37
+    },
+    "sqdwave.labLocal": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 38
+    },
+    "sqdwave.labLost": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 39
+    },
+    "sqdwave.labParser": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 40
+    },
+    "sqdwave.labPort": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 41
+    },
+    "sqdwave.labProg": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 42
+    },
+    "sqdwave.labReorder": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 43
+    },
+    "sqdwave.labTarget": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 44
+    },
+    "sqdwave.labValid": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 45
+    },
+    "sqdwave.labWin": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 46
+    },
+    "sqdwave.localIp": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 47
+    },
+    "sqdwave.lostPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 48
+    },
+    "sqdwave.npzPath": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 49
+    },
+    "sqdwave.parserOk": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 50
+    },
+    "sqdwave.progress": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 51
+    },
+    "sqdwave.reorderPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 52
+    },
+    "sqdwave.running": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 53
+    },
+    "sqdwave.sampleCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 54
+    },
+    "sqdwave.saveCsv": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 55
+    },
+    "sqdwave.saveNpz": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 56
+    },
+    "sqdwave.selfTest": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 57
+    },
+    "sqdwave.sim1s": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 66
+    },
+    "sqdwave.startCap": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 58
+    },
+    "sqdwave.startRt": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 59
+    },
+    "sqdwave.status": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 60
+    },
+    "sqdwave.stopBtn": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 61
+    },
+    "sqdwave.targetCount": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 62
+    },
+    "sqdwave.udpOn": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 63
+    },
+    "sqdwave.udpPort": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 64
+    },
+    "sqdwave.validPackets": {
+      "kind": "ui",
+      "state": "active",
+      "ui_id": 65
+    }
+  }
+}

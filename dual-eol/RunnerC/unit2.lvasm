@@ -1,0 +1,40 @@
+vi CallTextRunnerC
+input path : utf8
+input request : utf8
+input err : error
+output result : utf8
+output error : error
+const inkey : utf8 = "in"
+const outkey : utf8 = "out"
+const empty : utf8 = ""
+const yes : bool = true
+const no : bool = false
+node p = Path
+node ref = Clone
+node put = SetText
+node start = Run
+node get = Get
+node as = AsText
+node close = Close
+wire path -> p.string
+wire p.path -> ref.path
+wire err -> ref.err
+wire ref.ref -> put.ref
+wire ref.error -> put.err
+wire inkey.value -> put.name
+wire request -> put.value
+wire ref.ref -> start.ref
+wire put.error -> start.err
+wire yes.value -> start.wait
+wire no.value -> start.dispose
+wire ref.ref -> get.ref
+wire outkey.value -> get.name
+wire start.error -> get.err
+wire get.value -> as.value
+wire empty.value -> as.type
+wire get.error -> as.err
+wire as.data -> result
+wire ref.ref -> close.ref
+wire as.error -> close.err
+wire close.error -> error
+end

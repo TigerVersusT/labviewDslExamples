@@ -1,0 +1,13 @@
+vi RealRunnerC
+input bytes : utf8
+input err : error
+output result : f64
+output error : error
+const zero : f64 = 0.0
+node decode = UnpackReal
+wire bytes -> decode.bytes
+wire zero.value -> decode.type
+wire err -> decode.err
+wire decode.value -> result
+wire decode.error -> error
+end

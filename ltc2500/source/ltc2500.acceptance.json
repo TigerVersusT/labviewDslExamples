@@ -1,0 +1,92 @@
+{
+  "format": "labviewdsl.native-acceptance",
+  "schema_version": 2,
+  "namespace": "ltc2500",
+  "steps": [
+    {"wait_ms": 300},
+    {"expect": {
+      "status": "就绪。请先打开 UDP。",
+      "fpgaIp": "192.168.1.10",
+      "udpPort": 1234,
+      "capTime": 0,
+      "timeWin": 13,
+      "voltRange": 5,
+      "targetCount": 1000000,
+      "sampleCount": 0,
+      "displayCount": 0,
+      "parserOk": 0,
+      "udpOn": false,
+      "capturing": false,
+      "complete": false,
+      "paused": false,
+      "freqHz": 1000,
+      "deltaT": {"approx": 0.001, "abs_tol": 1e-12},
+      "linkText": "UDP 未打开"
+    }},
+    {"signal": {"fpgaIp": "192.168.1.10\n"}},
+    {"expect": {"fpgaIp": "192.168.1.10", "status": "IP 无效，已恢复"}},
+    {"signal": {"udpPort": 0}},
+    {"expect": {"udpPort": 1234, "status": "端口无效，已恢复"}},
+    {"signal": {"capTime": 4}},
+    {"expect": {"capTime": 4, "targetCount": 60000000}},
+    {"signal": {"capTime": 0}},
+    {"expect": {"capTime": 0, "targetCount": 1000000}},
+    {"signal": {"selfTest": true}},
+    {"expect": {
+      "selfTest": false,
+      "parserOk": 1,
+      "sampleCount": 4,
+      "validPackets": 1,
+      "displayCount": 4,
+      "complete": true,
+      "status": "自检完成：电压换算与分包解析通过",
+      "dispMin": {"approx": -2.048, "abs_tol": 1e-6},
+      "dispMax": {"approx": 2.048, "abs_tol": 1e-6}
+    }},
+    {"expect_waveform": {
+      "key": "wave",
+      "abs_tol": 1e-6,
+      "plots": [[2.048, -2.048, 0, 1.024]],
+      "x_range": {"min": 0, "max": 0.02, "autoscale": false},
+      "y_range": {"min": -4.096, "max": 4.096, "autoscale": false}
+    }},
+    {"signal_graph": {"key": "wave", "cursor_a": 0, "cursor_b": 0.002}},
+    {"expect_eventually": {
+      "values": {"freqHz": {"approx": 500, "abs_tol": 1e-6}, "deltaT": {"approx": 0.002, "abs_tol": 1e-6}},
+      "timeout_ms": 5000
+    }},
+    {"signal": {"csvPath": "$BUILD/selftest.csv"}},
+    {"signal": {"saveCsv": true}},
+    {"expect": {"saveCsv": false, "status": "CSV 已保存，共 4 行"}},
+    {"signal": {"pngPath": "$BUILD/selftest.png"}},
+    {"signal": {"savePng": true}},
+    {"expect": {"savePng": false, "status": "PNG 已保存"}},
+    {"signal": {"clearData": true}},
+    {"expect": {
+      "clearData": false,
+      "sampleCount": 0,
+      "displayCount": 0,
+      "targetCount": 1000000,
+      "status": "已清空波形和统计"
+    }},
+    {"signal": {"sim1s": true}},
+    {"expect_eventually": {
+      "values": {
+        "sim1s": false,
+        "timeWin": 18,
+        "sampleCount": 1000000,
+        "displayCount": 1000000,
+        "targetCount": 1000000,
+        "dispMin": {"min": -2.51, "max": -2.4},
+        "dispMax": {"min": 2.4, "max": 2.51},
+        "status": "已生成 1 秒 1 kHz 演示波形，显示 1000000 点"
+      },
+      "timeout_ms": 20000
+    }},
+    {"signal": {"timeWin": 12}},
+    {"expect_eventually": {
+      "values": {"timeWin": 12, "displayCount": 10000, "sampleCount": 1000000},
+      "timeout_ms": 20000
+    }}
+  ]
+}

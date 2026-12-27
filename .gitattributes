@@ -1,0 +1,7 @@
+* -text
+*.vi binary
+*.dll binary
+*.mseq binary
+*.gif binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,82 @@
+RootPanel { id: sqdwave title: "LTC2500 三路波形上位机" width: 1560 height: 1680 padding: 12
+ Column { spacing: 8
+  Row { spacing: 8
+   Label { id: labLocal text: "本机接收IP" width: 90 height: 28 }
+   String { id: localIp text: "192.168.1.102" readOnly: false width: 170 height: 32 }
+   Label { id: labFpga text: "FPGA IP" width: 70 height: 28 }
+   String { id: fpgaIp text: "192.168.1.10" readOnly: false width: 170 height: 32 }
+   Label { id: labPort text: "UDP端口" width: 70 height: 28 }
+   Numeric { id: udpPort value: 1234 representation: "f64" width: 100 height: 36 }
+   BooleanIndicator { id: udpOn text: "UDP" value: false width: 80 height: 32 }
+   BooleanIndicator { id: running text: "运行" value: false width: 80 height: 32 }
+   BooleanIndicator { id: complete text: "完成" value: false width: 80 height: 32 }
+   BooleanIndicator { id: discontinuous text: "不连续" value: false width: 90 height: 32 }
+  }
+  Row { spacing: 8
+   Button { id: startRt text: "开始实时显示" mechanicalAction: "switch" width: 150 height: 36 }
+   Button { id: startCap text: "单次采集" mechanicalAction: "switch" width: 120 height: 36 }
+   Enum { id: capDur currentIndex: 2 width: 120 height: 36 options: ["10 毫秒", "100 毫秒", "1 秒", "2 秒", "5 秒"] }
+   Button { id: stopBtn text: "停止" mechanicalAction: "switch" width: 90 height: 36 }
+   Label { id: labWin text: "实时窗口" width: 70 height: 28 }
+   Enum { id: dispWin currentIndex: 1 width: 120 height: 36 options: ["2 毫秒", "10 毫秒", "100 毫秒", "1 秒"] }
+   Button { id: fullView text: "恢复整段波形" mechanicalAction: "switch" width: 150 height: 36 }
+   Button { id: selfTest text: "协议自检" mechanicalAction: "switch" width: 110 height: 36 }
+   Button { id: sim1s text: "模拟1秒" mechanicalAction: "switch" width: 110 height: 36 }
+  }
+  Row { spacing: 8
+   Button { id: saveCsv text: "保存CSV" mechanicalAction: "switch" width: 110 height: 36 }
+   PathPicker { id: csvPath mode: "saveFile" prompt: "保存 CSV" text: "" width: 560 height: 36 }
+   Button { id: saveNpz text: "保存NPZ" mechanicalAction: "switch" width: 110 height: 36 }
+   PathPicker { id: npzPath mode: "saveFile" prompt: "保存 NPZ" text: "" width: 560 height: 36 }
+  }
+  String { id: status text: "就绪。点击开始实时显示或单次采集。" readOnly: true width: 1520 height: 32 }
+  Row { spacing: 8
+   Label { id: labValid text: "接收包" width: 52 height: 28 }
+   Numeric { id: validPackets value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+   Label { id: labLost text: "丢包" width: 40 height: 28 }
+   Numeric { id: lostPackets value: 0 representation: "f64" readOnly: true width: 80 height: 36 }
+   Label { id: labBad text: "坏包" width: 40 height: 28 }
+   Numeric { id: badPackets value: 0 representation: "f64" readOnly: true width: 80 height: 36 }
+   Label { id: labDup text: "重复" width: 40 height: 28 }
+   Numeric { id: dupPackets value: 0 representation: "f64" readOnly: true width: 70 height: 36 }
+   Label { id: labReorder text: "乱序" width: 40 height: 28 }
+   Numeric { id: reorderPackets value: 0 representation: "f64" readOnly: true width: 70 height: 36 }
+   Label { id: labDrop text: "丢批" width: 40 height: 28 }
+   Numeric { id: hostDrops value: 0 representation: "f64" readOnly: true width: 70 height: 36 }
+   Label { id: labCount text: "点数" width: 40 height: 28 }
+   Numeric { id: sampleCount value: 0 representation: "f64" readOnly: true width: 110 height: 36 }
+   Label { id: labProg text: "进度" width: 40 height: 28 }
+   Numeric { id: progress value: 0 representation: "f64" readOnly: true width: 80 height: 36 }
+  }
+  String { id: flagText text: "Costas：未知  积分器：未知" readOnly: true width: 1520 height: 32 }
+  WaveformGraph { id: adc width: 1460 height: 210 plotCount: 1 plotNames: ["电压"] plotColors: ["#55EFC4"] interactive: true responsive: true maxSamples: 1048576 xAxisTitle: "时间 (s)" yAxisTitle: "ADC输入电压 (V)" }
+  WaveformGraph { id: demod width: 1460 height: 210 plotCount: 1 plotNames: ["电压"] plotColors: ["#74B9FF"] interactive: true responsive: true maxSamples: 1048576 xAxisTitle: "时间 (s)" yAxisTitle: "解调等效电压 (V)" }
+  WaveformGraph { id: integral width: 1460 height: 210 plotCount: 1 plotNames: ["电压"] plotColors: ["#FDCB6E"] interactive: true responsive: true maxSamples: 1048576 xAxisTitle: "时间 (s)" yAxisTitle: "积分等效电压 (V)" }
+  Row { spacing: 8
+   Label { id: labDelay text: "延时类型" width: 70 height: 28 }
+   Enum { id: delayType currentIndex: 0 width: 140 height: 36 options: ["ADC到解调", "解调到积分", "ADC到积分"] }
+   String { id: cursorText text: "ADC到解调：A=-0.001000000 s  B=0.000000000 s  时间差=1000.000 微秒  点数差=1000.000" readOnly: true width: 1180 height: 32 }
+  }
+  String { id: freqText text: "游标频率：1 kHz" readOnly: true width: 1520 height: 32 }
+  Label { id: hint text: "测频时，A、B应放在同一路波形相邻波峰、波谷或同向过零点，间隔一个完整周期。跨通道延时的倒数不代表信号频率。" width: 1520 height: 28 }
+  String { id: adcStats text: "ADC：峰峰值 --  RMS --  频率约 --" readOnly: true width: 1520 height: 32 }
+  String { id: demodStats text: "解调：峰峰值 --  RMS --  频率约 --" readOnly: true width: 1520 height: 32 }
+  String { id: integralStats text: "积分：峰峰值 --  RMS --  频率约 --" readOnly: true width: 1520 height: 32 }
+  Row { spacing: 8
+   Label { id: labTarget text: "目标点数" width: 70 height: 28 }
+   Numeric { id: targetCount value: 1000000 representation: "f64" readOnly: true width: 120 height: 36 }
+   Label { id: labParser text: "自检" width: 36 height: 28 }
+   Numeric { id: parserOk value: 0 representation: "f64" readOnly: true width: 60 height: 36 }
+   Label { id: labAdcPp text: "ADC峰峰" width: 64 height: 28 }
+   Numeric { id: adcPp value: 0 representation: "f64" readOnly: true width: 100 height: 36 }
+   Numeric { id: adcRms value: 0 representation: "f64" readOnly: true width: 100 height: 36 }
+   Numeric { id: adcVpp value: 0 representation: "f64" readOnly: true width: 100 height: 36 }
+   Label { id: labDemPp text: "解调峰峰" width: 64 height: 28 }
+   Numeric { id: demodPp value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+   Numeric { id: demodRms value: 0 representation: "f64" readOnly: true width: 100 height: 36 }
+   Label { id: labIntPp text: "积分峰峰" width: 64 height: 28 }
+   Numeric { id: integralPp value: 0 representation: "f64" readOnly: true width: 90 height: 36 }
+   Numeric { id: integralRms value: 0 representation: "f64" readOnly: true width: 100 height: 36 }
+  }
+ }
+}
