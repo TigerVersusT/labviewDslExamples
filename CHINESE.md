@@ -2,6 +2,8 @@
 
 # LabX Examples · 从文本源码到 LabVIEW VI
 
+[八条框架路径与可编辑源码](frameworks/README.md) · RC25 · 六工位 AF 和双实例 DQMH
+
 **左侧 34 步，右侧 27 步。一个工位失败，另一个还能继续吗？** 下面是 LabX 生成的 Pure G 双工位程序在 LabVIEW 2021 SP1 中的运行实录。
 
 [![双工位 EOL 原生前面板实录，左右两张测试表独立刷新，一侧失败清理，另一侧继续，复测双侧通过](dual-eol/labview-eol.gif)](dual-eol/labview-eol.gif)

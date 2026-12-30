@@ -1,0 +1,14 @@
+RootPanel { id: cycle title: "Drain Queue" width: 540 height: 489
+  Column {
+    BooleanIndicator { id: ready width: 400 height: 34 }
+    Numeric { id: sent value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: consumed value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: sum value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: backlog value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: producerError value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: consumerError value: 0 readOnly: true width: 400 height: 34 }
+    BooleanIndicator { id: done width: 400 height: 34 }
+    BooleanIndicator { id: stopping width: 400 height: 34 }
+    Button { id: finish text: "finish" mechanicalAction: "switch" width: 400 height: 34 }
+  }
+}

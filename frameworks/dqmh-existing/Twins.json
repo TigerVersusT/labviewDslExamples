@@ -1,0 +1,36 @@
+{
+  "target": "25.1",
+  "architecture": "x64",
+  "vis": [
+    {
+      "path": "src/Libraries/My Cloneable Module/Start Module.vi",
+      "symbol": "Start",
+      "project": "src/Delacor QMH Project Template.lvproj"
+    },
+    {
+      "path": "src/Libraries/My Cloneable Module/Synchronize Module Events.vi",
+      "symbol": "Sync",
+      "project": "src/Delacor QMH Project Template.lvproj"
+    },
+    {
+      "path": "src/Libraries/My Cloneable Module/Do Something Else and Wait for Reply.vi",
+      "symbol": "Query",
+      "project": "src/Delacor QMH Project Template.lvproj"
+    },
+    {
+      "path": "src/Libraries/My Cloneable Module/Do Something.vi",
+      "symbol": "Send",
+      "project": "src/Delacor QMH Project Template.lvproj"
+    },
+    {
+      "path": "src/Libraries/My Cloneable Module/Obtain Broadcast Events for Registration.vi",
+      "symbol": "Register",
+      "project": "src/Delacor QMH Project Template.lvproj"
+    },
+    {
+      "path": "src/Libraries/My Cloneable Module/Stop Module.vi",
+      "symbol": "Stop",
+      "project": "src/Delacor QMH Project Template.lvproj"
+    }
+  ]
+}

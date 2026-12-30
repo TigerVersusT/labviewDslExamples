@@ -1,0 +1,312 @@
+assembly 1 pure-g
+plan "25.1" standard
+target (release = "2026 Q3", platform = "windows", architecture = "x64")
+type Registration = ref (resource = "event_registration", slots = [(id = "notice", source = "Event_T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6", payload = "T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6", event = "user_event", mode = "notify")])
+primitives
+imports
+vi Twins non_reentrant
+  output status : error (label = "Status", default = (kind = "type_default"))
+  output idA : i32 (label = "idA", default = (kind = "type_default"))
+  output idB : i32 (label = "idB", default = (kind = "type_default"))
+  input textA : utf8 (label = "textA", default = (kind = "literal", value = "LabXA"))
+  output senderA : i32 (label = "senderA", default = (kind = "type_default"))
+  output expiredA : bool (label = "expiredA", default = (kind = "type_default"))
+  input textB : utf8 (label = "textB", default = (kind = "literal", value = "LabXB"))
+  output senderB : i32 (label = "senderB", default = (kind = "type_default"))
+  output expiredB : bool (label = "expiredB", default = (kind = "type_default"))
+  input textAfter : utf8 (label = "textAfter", default = (kind = "literal", value = "LabXAfter"))
+  output senderAfter : i32 (label = "senderAfter", default = (kind = "type_default"))
+  output expiredAfter : bool (label = "expiredAfter", default = (kind = "type_default"))
+  output valueA : f64 (label = "valueA", default = (kind = "type_default"))
+  output timedA : bool (label = "timedA", default = (kind = "type_default"))
+  output valueB : f64 (label = "valueB", default = (kind = "type_default"))
+  output timedB : bool (label = "timedB", default = (kind = "type_default"))
+  node clean = constant (value = (kind = "literal", value = [false, 0, ""]))
+    out value : error
+  endnode
+  node yes = constant (value = (kind = "literal", value = true))
+    out value : bool
+  endnode
+  node no = constant (value = (kind = "literal", value = false))
+    out value : bool
+  endnode
+  node timeout = constant (value = (kind = "literal", value = 5000))
+    out value : i32
+  endnode
+  node origin = constant (value = (kind = "literal", value = "Twins"))
+    out value : utf8
+  endnode
+  node startA = call.static (signature = "Start")
+    in p6 : bool wired
+    in p8 : error wired
+    in p11 : bool wired
+    out p0 : error
+    out p1 : bool
+    out p2 : T_My_Cloneable_Module_lvlib_Broadcast_Ev_45841127b695
+    out p3 : i32
+    out p4 : utf8
+  endnode
+  node syncA = call.static (signature = "Sync")
+    in p8 : error wired
+    in p9 : bool wired
+    in p11 : i32 wired
+    out p0 : error
+    out p3 : i32
+  endnode
+  node startB = call.static (signature = "Start")
+    in p6 : bool wired
+    in p8 : error wired
+    in p11 : bool wired
+    out p0 : error
+    out p1 : bool
+    out p2 : T_My_Cloneable_Module_lvlib_Broadcast_Ev_45841127b695
+    out p3 : i32
+    out p4 : utf8
+  endnode
+  node syncB = call.static (signature = "Sync")
+    in p8 : error wired
+    in p9 : bool wired
+    in p11 : i32 wired
+    out p0 : error
+    out p3 : i32
+  endnode
+  node obtain = call.static (signature = "Register")
+    in p8 : error wired
+    out p0 : error
+    out p2 : bool
+    out p3 : T_My_Cloneable_Module_lvlib_Broadcast_Ev_45841127b695
+  endnode
+  node pick = cluster.unbundle (members = ["Did_Something"])
+    in cluster : T_My_Cloneable_Module_lvlib_Broadcast_Ev_45841127b695 wired
+    out Did_Something : Event_T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6
+  endnode
+  node subscribe = event.register
+    in notice : Event_T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6 wired
+    in registration_in : Registration unwired
+    in error_in : error wired
+    out registration : Registration
+    out error_out : error
+  endnode
+  node sendA = call.static (signature = "Send")
+    in p8 : error wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+  endnode
+  node hearA = event (captures = (completion = "done"), events = (changed = (source = "registration", registration = "ref", registration_slot = "notice", name = "user_event", mode = "notify", payload = "T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6"), timeout = (source = "timeout", name = "timeout", mode = "notify", payload = "i32")), results = (sender = "required", expired = "required", status = "required"), dynamic_registration = (port = "ref", argument = "token", output = "after"))
+    in ref : Registration wired
+    in timeout : i32 wired
+    in done : error wired
+    out sender : i32
+    out expired : bool
+    out status : error
+    out after : Registration
+    frame changed (handles = ["changed"], event_data = [(field = "Module_ID", argument = "who")], registration_update = "next")
+      node ok = constant (value = (kind = "literal", value = false))
+        out value : bool
+      endnode
+      yield next = $arg.token
+      yield sender = $arg.who
+      yield expired = ok.value
+      yield status = $arg.completion
+    endframe
+    frame timeout (handles = ["timeout"], registration_update = "next")
+      node missing = constant (value = (kind = "literal", value = -1))
+        out value : i32
+      endnode
+      node bad = constant (value = (kind = "literal", value = true))
+        out value : bool
+      endnode
+      yield next = $arg.token
+      yield sender = missing.value
+      yield expired = bad.value
+      yield status = $arg.completion
+    endframe
+  endnode
+  node sendB = call.static (signature = "Send")
+    in p8 : error wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+  endnode
+  node hearB = event (captures = (completion = "done"), events = (changed = (source = "registration", registration = "ref", registration_slot = "notice", name = "user_event", mode = "notify", payload = "T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6"), timeout = (source = "timeout", name = "timeout", mode = "notify", payload = "i32")), results = (sender = "required", expired = "required", status = "required"), dynamic_registration = (port = "ref", argument = "token", output = "after"))
+    in ref : Registration wired
+    in timeout : i32 wired
+    in done : error wired
+    out sender : i32
+    out expired : bool
+    out status : error
+    out after : Registration
+    frame changed (handles = ["changed"], event_data = [(field = "Module_ID", argument = "who")], registration_update = "next")
+      node ok = constant (value = (kind = "literal", value = false))
+        out value : bool
+      endnode
+      yield next = $arg.token
+      yield sender = $arg.who
+      yield expired = ok.value
+      yield status = $arg.completion
+    endframe
+    frame timeout (handles = ["timeout"], registration_update = "next")
+      node missing = constant (value = (kind = "literal", value = -1))
+        out value : i32
+      endnode
+      node bad = constant (value = (kind = "literal", value = true))
+        out value : bool
+      endnode
+      yield next = $arg.token
+      yield sender = missing.value
+      yield expired = bad.value
+      yield status = $arg.completion
+    endframe
+  endnode
+  node xA = constant (value = (kind = "literal", value = (bits = "4000000000000000")))
+    out value : f64
+  endnode
+  node queryA = call.static (signature = "Query")
+    in p6 : bool wired
+    in p8 : error wired
+    in p9 : f64 wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+    out p1 : bool
+    out p3 : f64
+  endnode
+  node stopA = call.static (signature = "Stop")
+    in p8 : error wired
+    in p9 : bool wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+  endnode
+  node sendAfter = call.static (signature = "Send")
+    in p8 : error wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+  endnode
+  node hearAfter = event (captures = (completion = "done"), events = (changed = (source = "registration", registration = "ref", registration_slot = "notice", name = "user_event", mode = "notify", payload = "T_My_Cloneable_Module_lvlib_Do_Something_66604463c4f6"), timeout = (source = "timeout", name = "timeout", mode = "notify", payload = "i32")), results = (sender = "required", expired = "required", status = "required"), dynamic_registration = (port = "ref", argument = "token", output = "after"))
+    in ref : Registration wired
+    in timeout : i32 wired
+    in done : error wired
+    out sender : i32
+    out expired : bool
+    out status : error
+    out after : Registration
+    frame changed (handles = ["changed"], event_data = [(field = "Module_ID", argument = "who")], registration_update = "next")
+      node ok = constant (value = (kind = "literal", value = false))
+        out value : bool
+      endnode
+      yield next = $arg.token
+      yield sender = $arg.who
+      yield expired = ok.value
+      yield status = $arg.completion
+    endframe
+    frame timeout (handles = ["timeout"], registration_update = "next")
+      node missing = constant (value = (kind = "literal", value = -1))
+        out value : i32
+      endnode
+      node bad = constant (value = (kind = "literal", value = true))
+        out value : bool
+      endnode
+      yield next = $arg.token
+      yield sender = missing.value
+      yield expired = bad.value
+      yield status = $arg.completion
+    endframe
+  endnode
+  node unregister = event.unregister
+    in registration : Registration wired
+    in error_in : error wired
+    out error_out : error
+  endnode
+  node xB = constant (value = (kind = "literal", value = (bits = "4014000000000000")))
+    out value : f64
+  endnode
+  node queryB = call.static (signature = "Query")
+    in p6 : bool wired
+    in p8 : error wired
+    in p9 : f64 wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+    out p1 : bool
+    out p3 : f64
+  endnode
+  node stopB = call.static (signature = "Stop")
+    in p8 : error wired
+    in p9 : bool wired
+    in p10 : utf8 wired
+    in p11 : i32 wired
+    out p0 : error
+  endnode
+  wire no.value -> startA.p6
+  wire clean.value -> startA.p8
+  wire no.value -> startA.p11
+  wire startA.p0 -> syncA.p8
+  wire startA.p1 -> syncA.p9
+  wire startA.p3 -> syncA.p11
+  wire syncA.p3 -> idA.terminal
+  wire no.value -> startB.p6
+  wire syncA.p0 -> startB.p8
+  wire no.value -> startB.p11
+  wire startB.p0 -> syncB.p8
+  wire startB.p1 -> syncB.p9
+  wire startB.p3 -> syncB.p11
+  wire syncB.p3 -> idB.terminal
+  wire syncB.p0 -> obtain.p8
+  wire obtain.p3 -> pick.cluster
+  wire pick.Did_Something -> subscribe.notice
+  wire obtain.p0 -> subscribe.error_in
+  wire subscribe.error_out -> sendA.p8
+  wire textA.terminal -> sendA.p10
+  wire syncA.p3 -> sendA.p11
+  wire sendA.p0 -> hearA.done
+  wire subscribe.registration -> hearA.ref
+  wire timeout.value -> hearA.timeout
+  wire hearA.sender -> senderA.terminal
+  wire hearA.expired -> expiredA.terminal
+  wire hearA.status -> sendB.p8
+  wire textB.terminal -> sendB.p10
+  wire syncB.p3 -> sendB.p11
+  wire sendB.p0 -> hearB.done
+  wire hearA.after -> hearB.ref
+  wire timeout.value -> hearB.timeout
+  wire hearB.sender -> senderB.terminal
+  wire hearB.expired -> expiredB.terminal
+  wire hearB.status -> queryA.p8
+  wire yes.value -> queryA.p6
+  wire xA.value -> queryA.p9
+  wire textA.terminal -> queryA.p10
+  wire syncA.p3 -> queryA.p11
+  wire queryA.p1 -> timedA.terminal
+  wire queryA.p3 -> valueA.terminal
+  wire queryA.p0 -> stopA.p8
+  wire yes.value -> stopA.p9
+  wire origin.value -> stopA.p10
+  wire syncA.p3 -> stopA.p11
+  wire stopA.p0 -> sendAfter.p8
+  wire textAfter.terminal -> sendAfter.p10
+  wire syncB.p3 -> sendAfter.p11
+  wire sendAfter.p0 -> hearAfter.done
+  wire hearB.after -> hearAfter.ref
+  wire timeout.value -> hearAfter.timeout
+  wire hearAfter.sender -> senderAfter.terminal
+  wire hearAfter.expired -> expiredAfter.terminal
+  wire hearAfter.after -> unregister.registration
+  wire hearAfter.status -> unregister.error_in
+  wire unregister.error_out -> queryB.p8
+  wire yes.value -> queryB.p6
+  wire xB.value -> queryB.p9
+  wire textB.terminal -> queryB.p10
+  wire syncB.p3 -> queryB.p11
+  wire queryB.p1 -> timedB.terminal
+  wire queryB.p3 -> valueB.terminal
+  wire queryB.p0 -> stopB.p8
+  wire yes.value -> stopB.p9
+  wire origin.value -> stopB.p10
+  wire syncB.p3 -> stopB.p11
+  wire stopB.p0 -> status.terminal
+endvi
+endassembly
+

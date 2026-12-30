@@ -1,0 +1,234 @@
+assembly 1 pure-g
+plan "25.1" standard
+target (release = "2026 Q3", platform = "windows", architecture = "x64")
+type Actor = class (identity = "Actor Framework.lvlib:Actor.lvclass")
+type Address = class (identity = "Actor Framework.lvlib:Message Enqueuer.lvclass")
+type State = cluster (fields = [(id = "station", type = "i32")])
+type Station = class (identity = "Station.lvclass", parent = "Actor", private_data = "State")
+type Message = class (identity = "Actor Framework.lvlib:Message.lvclass")
+type RequestData = cluster (fields = [(id = "sample", type = "i32"), (id = "channel", type = "utf8")])
+type Request = class (identity = "Request.lvclass", parent = "Message", private_data = "RequestData")
+type Q = ref (resource = "queue", payload = "i32")
+type Values = array (rank = 1, element = "i32")
+imports
+external MessageDo shared_clone
+  member_of "Actor Framework.lvlib:Message.lvclass"
+  dispatch "dynamic_root"
+  dynamic_dispatch_in "self"
+  connector (pattern = "4-2-2-4", slots = 12)
+  source (path = "vi.lib/ActorFramework/Message/Do.vi")
+  input self : Message slot 11 required (label = "Message")
+  input actor : Actor slot 10 required (label = "Actor in")
+  input err : error slot 8 required (label = "error in (no error)")
+  output target : Actor slot 2 (label = "Actor out")
+  output status : error slot 0 (label = "error out")
+endexternal
+external Send shared_clone
+  connector (pattern = "4-2-2-4", slots = 12)
+  source (path = "vi.lib/ActorFramework/Message Enqueuer/Enqueue.vi")
+  input address : Address slot 11 required (label = "Message Enqueuer in")
+  input msg : Message slot 10 required (label = "Message")
+  input err : error slot 8 required (label = "error in (no error)")
+  output target : Address slot 3 (label = "Message Enqueuer out")
+  output status : error slot 0 (label = "error out")
+endexternal
+external Launch non_reentrant
+  connector (pattern = "4-2-2-4", slots = 12)
+  source (path = "vi.lib/ActorFramework/Actor/Launch Root Actor.vi")
+  input actor : Actor slot 10 required (label = "Actor")
+  output address : Address slot 2 (label = "Actor's Enqueuer")
+  output error : error slot 0 (label = "error out")
+endexternal
+external Retire non_reentrant
+  connector (pattern = "4-2-2-4", slots = 12)
+  source (path = "vi.lib/ActorFramework/Stop Msg/Send Normal Stop.vi")
+  input address : Address slot 11 required (label = "Message Enqueuer")
+  output error : error slot 0 (label = "error out")
+endexternal
+vi RequestDo shared_clone
+  member_of "Request.lvclass"
+  dispatch "dynamic_override"
+  dynamic_dispatch_in "self"
+  connector (pattern = "4-2-2-4", slots = 12)
+  input self : Request slot 11 required (label = "Message", default = (kind = "type_default"))
+  input actor : Actor slot 10 required (label = "Actor in", default = (kind = "type_default"))
+  input err : error slot 8 required (label = "error in (no error)", default = (kind = "type_default"))
+  output target : Actor slot 2 (label = "Actor out", default = (kind = "type_default"))
+  output status : error slot 0 (label = "error out", default = (kind = "type_default"))
+  wire actor.terminal -> target.terminal
+  node data = class.unbundle_private (members = ["sample", "channel"])
+    in object : Request wired
+    out sample : i32
+    out channel : utf8
+  endnode
+  node gain = numeric.add (overload = "scalar")
+    in x : i32 wired
+    in y : i32 wired
+    out result : i32
+  endnode
+  node reply = queue.obtain
+    in name : utf8 wired
+    in element_type : i32 wired
+    in create_if_missing : bool unwired
+    in error_in : error wired
+    in capacity : i32 unwired
+    out ref : Q
+    out created_new : bool
+    out error_out : error
+  endnode
+  node publish = queue.enqueue
+    in ref : Q wired
+    in error_in : error wired
+    in value : i32 wired
+    in timeout : i32 unwired
+    out ref_out : Q
+    out error_out : error
+    out timed_out : bool
+  endnode
+  node release = queue.release
+    in ref : Q wired
+    in error_in : error wired
+    in force : bool unwired
+    out error_out : error
+    out name : utf8
+    out remaining : Values
+  endnode
+  wire self.terminal -> data.object
+  wire data.sample -> gain.x
+  wire data.sample -> gain.y
+  wire data.channel -> reply.name
+  wire data.sample -> reply.element_type
+  wire err.terminal -> reply.error_in
+  wire reply.ref -> publish.ref
+  wire reply.error_out -> publish.error_in
+  wire gain.result -> publish.value
+  wire publish.ref_out -> release.ref
+  wire publish.error_out -> release.error_in
+  wire release.error_out -> status.terminal
+endvi
+vi MakeRequest non_reentrant
+  member_of "Request.lvclass"
+  connector (pattern = "4-2-2-4", slots = 12)
+  input value : i32 slot 11 required (label = "Sample", default = (kind = "type_default"))
+  input name : utf8 slot 10 required (label = "Channel", default = (kind = "type_default"))
+  output msg : Message slot 3 (label = "Message", default = (kind = "type_default"))
+  node base = constant (value = (kind = "type_default"))
+    out value : Request
+  endnode
+  node pack = class.bundle_private (members = ["sample", "channel"])
+    in object : Request wired
+    in sample : i32 wired
+    in channel : utf8 wired
+    out object_out : Request
+  endnode
+  node up = class.to_more_generic
+    in object : Request wired
+    out generic : Message
+  endnode
+  wire base.value -> pack.object
+  wire value.terminal -> pack.sample
+  wire name.terminal -> pack.channel
+  wire pack.object_out -> up.object
+  wire up.generic -> msg.terminal
+endvi
+vi RetireAfter non_reentrant
+  connector (pattern = "4-2-2-4", slots = 12)
+  input address : Address slot 11 required (label = "Address", default = (kind = "type_default"))
+  input done : error slot 8 required (label = "Completed", default = (kind = "type_default"))
+  output result : error slot 0 (label = "Status", default = (kind = "type_default"))
+  node stop = call.static (signature = "Retire")
+    in p11 : Address wired
+    out p0 : error
+  endnode
+  wire address.terminal -> stop.p11
+  wire stop.p0 -> result.terminal
+endvi
+vi Single non_reentrant
+  input sample : i32 (label = "Sample", default = (kind = "literal", value = 12))
+  input channel : utf8 (label = "Channel", default = (kind = "literal", value = "LX02N_Single_Reply"))
+  output result : i32 (label = "Result", default = (kind = "type_default"))
+  output expired : bool (label = "Expired", default = (kind = "type_default"))
+  output transport : error (label = "Transport", default = (kind = "type_default"))
+  output stopped : error (label = "Stopped", default = (kind = "type_default"))
+  node obj = constant (value = (kind = "type_default"))
+    out value : Station
+  endnode
+  node cast = class.to_more_generic
+    in object : Station wired
+    out generic : Actor
+  endnode
+  node launch = call.static (signature = "Launch")
+    in p10 : Actor wired
+    out p2 : Address
+    out p0 : error
+  endnode
+  node inbox = queue.obtain
+    in name : utf8 wired
+    in element_type : i32 wired
+    in create_if_missing : bool unwired
+    in error_in : error wired
+    in capacity : i32 unwired
+    out ref : Q
+    out created_new : bool
+    out error_out : error
+  endnode
+  node make = call.static (signature = "MakeRequest")
+    in p11 : i32 wired
+    in p10 : utf8 wired
+    out p3 : Message
+  endnode
+  node send = call.static (signature = "Send")
+    in p11 : Address wired
+    in p10 : Message wired
+    in p8 : error wired
+    out p3 : Address
+    out p0 : error
+  endnode
+  node limit = constant (value = (kind = "literal", value = 3500))
+    out value : i32
+  endnode
+  node wait = queue.dequeue
+    in ref : Q wired
+    in error_in : error wired
+    in timeout : i32 wired
+    out ref_out : Q
+    out error_out : error
+    out value : i32
+    out timed_out : bool
+  endnode
+  node release = queue.release
+    in ref : Q wired
+    in error_in : error wired
+    in force : bool unwired
+    out error_out : error
+    out name : utf8
+    out remaining : Values
+  endnode
+  node stop = call.static (signature = "RetireAfter")
+    in p11 : Address wired
+    in p8 : error wired
+    out p0 : error
+  endnode
+  wire obj.value -> cast.object
+  wire cast.generic -> launch.p10
+  wire launch.p2 -> send.p11
+  wire launch.p0 -> inbox.error_in
+  wire channel.terminal -> inbox.name
+  wire sample.terminal -> inbox.element_type
+  wire sample.terminal -> make.p11
+  wire channel.terminal -> make.p10
+  wire make.p3 -> send.p10
+  wire inbox.error_out -> send.p8
+  wire inbox.ref -> wait.ref
+  wire send.p0 -> wait.error_in
+  wire limit.value -> wait.timeout
+  wire wait.value -> result.terminal
+  wire wait.timed_out -> expired.terminal
+  wire wait.ref_out -> release.ref
+  wire wait.error_out -> release.error_in
+  wire release.error_out -> transport.terminal
+  wire send.p3 -> stop.p11
+  wire release.error_out -> stop.p8
+  wire stop.p0 -> stopped.terminal
+endvi
+endassembly

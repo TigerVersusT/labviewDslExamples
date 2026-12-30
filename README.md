@@ -2,6 +2,8 @@
 
 **[LabX website](https://122.51.97.68/)** · English · [简体中文](CHINESE.md) · [GitHub](https://github.com/TigerVersusT/labviewDslExamples) · [Gitee](https://gitee.com/smolensk/labview-dsl-examples) · [Download ZIP](https://github.com/TigerVersusT/labviewDslExamples/archive/refs/heads/main.zip)
 
+[Eight framework examples](frameworks/ENGLISH.md) · RC25 · CDSL, DQMH and NI Actor Framework
+
 **Two stations, 34 and 27 steps. What happens when one fails?** Watch a LabX-generated Pure G application running in LabVIEW 2021 SP1.
 
 [![LabVIEW front panel recording of a dual-station end-of-line test with two live measurement tables, independent timers, failure cleanup and a successful retest](dual-eol/labview-eol.gif)](dual-eol/labview-eol.gif)

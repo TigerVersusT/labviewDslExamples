@@ -13,3 +13,9 @@
 | [XY](xy/README.md) | 核对原构建运行依赖清单内所有文件的哈希。动图来自 8 张已有前面板截图 | 未复测异机启动或硬件时序 |
 
 三个历史 DLL 工程保留原来的相对目录，源码工程的头文件路径调整到本仓库的 contracts。模拟数据只用于演示和回归，不代表实际设备性能。
+
+## RC25 · 框架源码
+
+Windows x64 和 LabVIEW 25.1f0 x64。六个 CDSL 工程通过离线编译和 build-vi，重新打开后核对状态、队列、消息与退出。两条 Assembly 路径使用本机框架，原生 AF 检查单站、父子、六站共同运行、站 3 故障替换和修改业务。DQMH 7.1.2 示例使用同一纯软件模块的两个 ID，核对广播来源、独立停止及继续应答。只读取每条广播的 Module ID。其他版本、设备及 TestStand 联动不在此验证范围。
+
+Run `python -B verify.py` after download. Check [expected results](frameworks/ENGLISH.md) on your own system.

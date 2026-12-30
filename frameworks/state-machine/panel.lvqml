@@ -1,0 +1,10 @@
+RootPanel { id: cycle title: "Test cycle" width: 510 height: 380
+  Column {
+    Numeric { id: sample value: 12 width: 370 height: 38 }
+    Numeric { id: result value: 0 readOnly: true width: 370 height: 38 }
+    Numeric { id: trace value: 0 readOnly: true width: 370 height: 38 }
+    BooleanIndicator { id: cleaned width: 370 height: 38 }
+    Button { id: finish text: "Exit" mechanicalAction: "switch" width: 370 height: 38 }
+    BooleanIndicator { id: stopping width: 370 height: 38 }
+  }
+}

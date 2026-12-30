@@ -1,0 +1,14 @@
+RootPanel { id: cycle title: "Module Messages" width: 540 height: 489
+  Column {
+    BooleanIndicator { id: ready width: 400 height: 34 }
+    Numeric { id: answer value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: update value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: afterUnsubscribe value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: serverValue value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: clientError value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: serverError value: 0 readOnly: true width: 400 height: 34 }
+    BooleanIndicator { id: done width: 400 height: 34 }
+    BooleanIndicator { id: stopping width: 400 height: 34 }
+    Button { id: finish text: "finish" mechanicalAction: "switch" width: 400 height: 34 }
+  }
+}

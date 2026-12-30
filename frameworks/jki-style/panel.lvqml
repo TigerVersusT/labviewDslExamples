@@ -1,0 +1,11 @@
+RootPanel { id: cycle title: "String States" width: 540 height: 363
+  Column {
+    String { id: sequence readOnly: true width: 400 height: 34 }
+    Numeric { id: result value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: steps value: 0 readOnly: true width: 400 height: 34 }
+    Numeric { id: fault value: 0 readOnly: true width: 400 height: 34 }
+    BooleanIndicator { id: done width: 400 height: 34 }
+    BooleanIndicator { id: stopping width: 400 height: 34 }
+    Button { id: finish text: "finish" mechanicalAction: "switch" width: 400 height: 34 }
+  }
+}
